@@ -1,6 +1,15 @@
 # Master Code Index
 
-Search this page first. Each reusable item should have one row here.
+Search this page first, or use the terminal search utility for ranked catalogue matches.
+
+## Fast search
+```bash
+python tools/mcraft.py search "describe the action you need"
+python tools/mcraft.py search "HTTP retry" --language JavaScript
+python tools/mcraft.py list --language Python
+python tools/mcraft.py check
+```
+See [terminal search guide](docs/SEARCH_CLI.md) for filters and examples.
 
 ## Browse by task
 | Task | Where to look |
@@ -14,10 +23,10 @@ Search this page first. Each reusable item should have one row here.
 
 ## Entry catalogue
 
-No reusable code entries have been added yet. Add each new entry to `catalog/entries.csv` and link its documentation here when useful.
+No reusable implementation entries have been added yet. The search tool is ready; populate `catalog/entries.csv` as implementations are added. Follow [the catalogue schema](catalog/SCHEMA.md).
 
 ## Search tips
 - Search by **action + object**: "validate email", "read config file", "retry request".
 - Search synonyms: "directory/folder", "HTTP/API request", "serialize/encode".
-- Search filenames and symbols after identifying likely folders.
 - Check status and last-reviewed date before reusing code.
+- Use GitHub code search for full-text source searches; the local tool searches catalogue metadata.

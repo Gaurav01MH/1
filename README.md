@@ -5,8 +5,9 @@ A searchable, language-independent library for finding existing code, deciding w
 ## Start here
 1. Read [How to find code](docs/SEARCH_GUIDE.md).
 2. Use the [master code index](INDEX.md) before writing something from scratch.
-3. Follow the [code-entry template](templates/CODE_ENTRY.md) whenever adding a reusable item.
-4. Read the [branch and contribution workflow](CONTRIBUTING.md) before making structural changes.
+3. Use the [terminal search tool](docs/SEARCH_CLI.md) to search catalogue entries locally.
+4. Follow the [code-entry template](templates/CODE_ENTRY.md) whenever adding a reusable item.
+5. Read the [branch and contribution workflow](CONTRIBUTING.md) before making structural changes.
 
 ## Repository map
 
@@ -21,6 +22,7 @@ A searchable, language-independent library for finding existing code, deciding w
 | `examples/` | Small end-to-end demonstrations |
 | `tests/` | Checks for code maintained in this repository |
 | `archive/` | Retired entries retained for historical reference |
+| `tools/` | Small utilities for searching and maintaining the library |
 
 ## Core rule
 **Search first → evaluate → reuse/adapt OR research/build → test → document → index.**
@@ -29,9 +31,11 @@ Do not mark code as verified unless it has actually been tested. Every entry sho
 
 ## Finding something quickly
 - Browse [INDEX.md](INDEX.md) by task, language, or tags.
-- Use GitHub's repository search with terms such as `path:library/python file search`.
+- Run `python tools/mcraft.py search "your task"` from the repository root.
+- Filter with `--language`, `--category`, `--tag`, or `--status`.
+- Use GitHub repository search with terms such as `path:library/python file search`.
 - Search for the action, not only a guessed function name: e.g. "walk directory recursively", "retry HTTP request", "parse JSON".
-- See [docs/SEARCH_GUIDE.md](docs/SEARCH_GUIDE.md).
+- See [docs/SEARCH_GUIDE.md](docs/SEARCH_GUIDE.md) and [docs/SEARCH_CLI.md](docs/SEARCH_CLI.md).
 
 ## Status labels
 - `untested`: recorded but not executed here.
