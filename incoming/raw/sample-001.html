@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Voxel Engine — Block 2 (Physics + Collision + Fixed Rig)</title>
+  <title>Anime Voxel Asset Pack v2 — High Detail (45+ Assets)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -13,42 +13,33 @@
     }
     canvas { display: block; width: 100%; height: 100%; }
     .glass {
-      background: rgba(11, 15, 24, 0.84);
+      background: rgba(11, 15, 24, 0.85);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
     #topBar {
       position: fixed; top: 12px; left: 12px; right: 12px;
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; pointer-events: none; z-index: 10;
+      flex-wrap: wrap; gap: 8px; z-index: 10; pointer-events: none;
     }
     .pill {
-      pointer-events: auto; padding: 6px 12px; border-radius: 8px;
+      pointer-events: auto; padding: 7px 12px; border-radius: 8px;
       display: flex; align-items: center; gap: 10px; font-size: 12px;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
-    .sep { width: 1px; height: 14px; background: rgba(255,255,255,0.16); }
-    #hud {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center;
-      padding: 8px 12px; border-radius: 10px; z-index: 10; max-width: 97vw;
-    }
-    .ctl { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #cbd5e1; }
-    .ctl input[type="range"] { width: 64px; accent-color: #38bdf8; cursor: pointer; }
-    button, select {
-      background: rgba(30, 41, 59, 0.90); color: #f1f5f9;
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 12px;
-      transition: background 0.15s, border-color 0.15s;
+    select, button {
+      background: rgba(30, 41, 59, 0.92); color: #f1f5f9;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
     }
     button:hover { background: rgba(51, 65, 85, 0.95); }
-    button.active { background: #d97706; border-color: #fbbf24; color: #fff; font-weight: 600; }
-    button.ok { background: #059669; border-color: #34d399; color: #fff; font-weight: 600; }
-    .hidden { display: none !important; }
-    #showHudBtn { position: fixed; top: 12px; right: 12px; z-index: 20; }
+    #hint {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      padding: 6px 14px; border-radius: 8px; font-size: 11px; color: #cbd5e1;
+      z-index: 10; pointer-events: none;
+    }
   </style>
   <script type="importmap">
     {
@@ -60,958 +51,426 @@
   </script>
 </head>
 <body>
-  <button id="showHudBtn" class="glass hidden">Show HUD [H]</button>
-
   <header id="topBar">
     <div class="glass pill">
       <span class="dot"></span>
-      <strong class="mono">BLOCK 2 // PHYSICS + COLLISION RIG</strong>
-      <span class="sep"></span>
-      <span id="stateBadge" class="mono" style="color:#7dd3fc;">POSE: WALK</span>
-      <span class="sep"></span>
-      <span id="upperBadge" class="mono" style="color:#f9a8d4;">UPPER: NONE</span>
+      <strong class="mono">ANIME ASSET PACK v2 // 45+ DETAILED PROPS & BUILDINGS</strong>
     </div>
     <div class="glass pill">
-      <label class="ctl">Face:
-        <select id="exprSel">
-          <option value="auto" selected>auto (per action)</option>
-          <option value="neutral">neutral</option>
-          <option value="smile">smile</option>
-          <option value="happy">happy</option>
-          <option value="smirk">smirk</option>
-          <option value="shy">shy</option>
-          <option value="confused">confused</option>
-          <option value="thinking">thinking</option>
-          <option value="serious">serious</option>
-          <option value="sad">sad</option>
-          <option value="half-hearted">half-hearted</option>
-          <option value="angry">angry</option>
-          <option value="silent-angry">silent angry</option>
-          <option value="very-angry">very angry</option>
-          <option value="determined">determined</option>
-          <option value="charged">charged</option>
-          <option value="shock">shock</option>
-          <option value="scared">scared</option>
-          <option value="sleepy">sleepy</option>
-          <option value="bored">bored</option>
-          <option value="blink">blink</option>
+      <label class="mono">Jump To:
+        <select id="zoneSel">
+          <option value="overview">Full Map Overview</option>
+          <option value="seating">Chairs & Benches (9 types)</option>
+          <option value="tables">Tables, Desks, Sofa & Bar (7 types)</option>
+          <option value="beds">Beds & Futons (5 types)</option>
+          <option value="storage">Props, Vending, Weapons & Fire (11 types)</option>
+          <option value="trees">Trees, Bamboo & Bushes (5 types)</option>
+          <option value="buildings">Shrine, Castle, Villa & Pagoda (6 types)</option>
         </select>
       </label>
-      <button id="capeBtn" class="ok">Cape: ON</button>
-      <button id="hideHudBtn">Hide [H]</button>
+      <select id="timeSel">
+        <option value="golden" selected>Golden Hour</option>
+        <option value="noon">Noon</option>
+        <option value="night">Night</option>
+      </select>
     </div>
   </header>
 
-  <div id="hud" class="glass">
-    <button id="playBtn" class="ok">Pause</button>
-    <span class="sep"></span>
-    <label class="ctl">Main Pose:
-      <select id="poseSel">
-        <optgroup label="Block 1 — Locomotion">
-          <option value="idle">Idle</option>
-          <option value="walk" selected>Walk</option>
-          <option value="run">Sprint (3x)</option>
-          <option value="sneak">Sneak</option>
-        </optgroup>
-        <optgroup label="Gestures & Acting">
-          <option value="wave">Wave</option>
-          <option value="point">Point</option>
-          <option value="raise_hand">Raise Hand</option>
-          <option value="talk_loop">Talk Loop</option>
-          <option value="nod_yes">Nod Yes</option>
-          <option value="shake_no">Shake No</option>
-          <option value="look_around">Look Around</option>
-          <option value="turn_back_glance">Turn Back Glance</option>
-        </optgroup>
-        <optgroup label="Jumps & Acrobatics">
-          <option value="jump_normal">Jump — Normal</option>
-          <option value="jump_high">Jump — High</option>
-          <option value="jump_forward">Jump — Forward</option>
-          <option value="jump_landing_hero">Landing — Superhero</option>
-          <option value="flip">Flip (Smooth Loop)</option>
-          <option value="roll">Roll (Smooth Loop)</option>
-          <option value="duck">Duck / Crouch</option>
-          <option value="shock_jump">Shock Jump</option>
-        </optgroup>
-        <optgroup label="Calisthenics">
-          <option value="pushups">Pushups (Ground-Locked)</option>
-          <option value="chinups">Chinups (Bar-Locked)</option>
-        </optgroup>
-        <optgroup label="World Interaction">
-          <option value="climb">Climb</option>
-          <option value="door_open">Door Open</option>
-          <option value="door_close">Door Close</option>
-          <option value="pickup_ground">Pickup Ground</option>
-          <option value="throw_item">Throw Item</option>
-          <option value="catch_item">Catch Item</option>
-          <option value="drink_eat">Drink / Eat</option>
-        </optgroup>
-        <optgroup label="Sit Variations">
-          <option value="sit_bench">Sit — Bench (Flush)</option>
-          <option value="sit_ground_cross">Sit — Ground Cross</option>
-          <option value="sit_ground_knee">Sit — One Knee Up</option>
-          <option value="sit_ground_slump">Sit — Slumped</option>
-          <option value="sit_uneven">Sit — Uneven Ledge</option>
-        </optgroup>
-        <optgroup label="Sleep Variations">
-          <option value="sleep_back">Sleep — Back</option>
-          <option value="sleep_side">Sleep — Side</option>
-          <option value="sleep_arm">Sleep — Arm Under Head</option>
-          <option value="desk_nap">Desk Nap</option>
-        </optgroup>
-        <optgroup label="Wall & Lean">
-          <option value="wall_lean">Wall Lean (No Clip)</option>
-          <option value="wall_pressed">Wall Pressed (Flat)</option>
-          <option value="lean_over">Lean Over Table</option>
-        </optgroup>
-        <optgroup label="Anime Classics">
-          <option value="arms_crossed">Arms Crossed</option>
-          <option value="chin_think">Chin Think</option>
-          <option value="head_scratch">Head Scratch</option>
-          <option value="salute">Salute</option>
-          <option value="dramatic_point">Dramatic Point</option>
-          <option value="facepalm">Facepalm</option>
-          <option value="shrug">Shrug</option>
-          <option value="sweat_wipe">Sweat Wipe</option>
-        </optgroup>
-        <optgroup label="Anime Comedy & Exaggerated">
-          <option value="panic_flail">Panic Flail</option>
-          <option value="anime_fall">Anime Fall (Flat)</option>
-          <option value="bow_panic">Bow Panic (90°)</option>
-          <option value="dramatic_gasp">Dramatic Gasp</option>
-          <option value="table_slam">Table Slam (Shakes Table!)</option>
-          <option value="sneaky_tiptoe">Sneaky Tiptoe</option>
-          <option value="dramatic_freeze">Dramatic Freeze</option>
-          <option value="chibi_run">Chibi Frantic Run</option>
-        </optgroup>
-        <optgroup label="Slice of Life">
-          <option value="phone_scroll">Phone Scroll</option>
-          <option value="carry_box">Carry Box</option>
-          <option value="stretch_yawn">Stretch & Yawn</option>
-          <option value="dramatic_turn_coat">Dramatic Turn</option>
-        </optgroup>
-        <optgroup label="Ground & Recovery">
-          <option value="stumble_back">Stumble Back</option>
-          <option value="knockdown_getup">Knockdown → Get Up</option>
-          <option value="kneel_one_knee">Kneel (One Knee)</option>
-          <option value="crawl_stealth">Crawl Stealth</option>
-          <option value="injured_clutch">Injured Clutch</option>
-        </optgroup>
-      </select>
-    </label>
-    <label class="ctl">Upper Body:
-      <select id="upperSel">
-        <option value="none" selected>None (Full Body)</option>
-        <option value="wave">Wave</option>
-        <option value="point">Point</option>
-        <option value="raise_hand">Raise Hand</option>
-        <option value="talk_loop">Talk Loop</option>
-        <option value="nod_yes">Nod Yes</option>
-        <option value="shake_no">Shake No</option>
-        <option value="arms_crossed">Arms Crossed</option>
-        <option value="chin_think">Chin Think</option>
-        <option value="head_scratch">Head Scratch</option>
-        <option value="salute">Salute</option>
-        <option value="dramatic_point">Dramatic Point</option>
-        <option value="facepalm">Facepalm</option>
-        <option value="shrug">Shrug</option>
-        <option value="sweat_wipe">Sweat Wipe</option>
-        <option value="panic_flail">Panic Flail</option>
-        <option value="dramatic_gasp">Dramatic Gasp</option>
-        <option value="phone_scroll">Phone Scroll</option>
-        <option value="carry_box">Carry Box</option>
-        <option value="throw_item">Throw Item</option>
-        <option value="catch_item">Catch Item</option>
-        <option value="drink_eat">Drink / Eat</option>
-      </select>
-    </label>
-    <span class="sep"></span>
-    <label class="ctl">Waves <input id="waveSlider" type="range" min="0" max="2" step="0.05" value="1.0"><span id="waveOut" class="mono">1.0</span></label>
-    <label class="ctl">Turb <input id="turbSlider" type="range" min="0" max="1" step="0.05" value="0.5"><span id="turbOut" class="mono">0.5</span></label>
-    <button id="shaderBtn" class="active">Shaders</button>
-    <select id="timeSel">
-      <option value="golden" selected>Golden</option>
-      <option value="noon">Noon</option>
-      <option value="night">Night</option>
-    </select>
-    <select id="fpsSel">
-      <option value="60">60 FPS</option>
-      <option value="24">24 FPS</option>
-      <option value="12">12 FPS</option>
-    </select>
-    <button id="camBtn" class="active">Cam: Follow [C]</button>
-  </div>
+  <div id="hint" class="glass">Drag to Orbit · Scroll to Zoom · Right-Click Drag to Pan</div>
 
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    // [CHUNK: HELPERS] — Math, Angle-Wrap & DRY Pose Utilities
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const lerpAngle = (a, b, t) => {
-      const diff = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-      return a + diff * t;
-    };
-
-    const ANGLE_KEYS = new Set([
-      'torsoPitch','torsoYaw','torsoRoll','headPitch','headYaw','headRoll',
-      'pelvisPitch','pelvisRoll','hipRoll',
-      'lArmPitch','lArmRoll','lElbow','rArmPitch','rArmRoll','rElbow',
-      'lLegPitch','lKnee','rLegPitch','rKnee'
-    ]);
-
-    const poseBase = (autoExpr = 'neutral', extra = {}) => ({
-      torsoPitch: 0, torsoYaw: 0, torsoRoll: 0,
-      headPitch: 0, headYaw: 0, headRoll: 0,
-      pelvisX: 0, pelvisYOffset: 0, pelvisPitch: 0, pelvisRoll: 0, hipRoll: 0, bob: 0,
-      lArmPitch: 0, lArmRoll: -0.09, lElbow: -0.16,
-      rArmPitch: 0, rArmRoll: 0.09, rElbow: -0.16,
-      lLegPitch: 0, lKnee: 0, rLegPitch: 0, rKnee: 0,
-      speed: 0, autoExpr, anchor: 'loop', propMode: 'none',
-      ...extra
-    });
-    const applyBreath = (p, t, amp = 0.016) => {
-      const b = Math.sin(t * 2.2);
-      p.torsoPitch += b * amp;
-      p.bob += b * amp * 0.55;
-      return p;
-    };
-    const mirrorArms = (p, pitch, roll, elbow) => {
-      p.lArmPitch = pitch; p.rArmPitch = pitch;
-      p.lArmRoll = -roll;  p.rArmRoll = roll;
-      p.lElbow = elbow;    p.rElbow = elbow;
-      return p;
-    };
-    const crouchBase = (p, depth = 0.5) => {
-      p.torsoPitch += 0.35 * depth;
-      p.headPitch -= 0.25 * depth;
-      p.lLegPitch = -0.65 * depth; p.lKnee = 1.25 * depth;
-      p.rLegPitch = -0.65 * depth; p.rKnee = 1.25 * depth;
-      return p;
-    };
-    const mergeUpperBody = (lower, upper) => ({
-      ...lower,
-      torsoYaw: upper.torsoYaw,
-      headPitch: upper.headPitch, headYaw: upper.headYaw, headRoll: upper.headRoll,
-      lArmPitch: upper.lArmPitch, lArmRoll: upper.lArmRoll, lElbow: upper.lElbow,
-      rArmPitch: upper.rArmPitch, rArmRoll: upper.rArmRoll, rElbow: upper.rElbow,
-      autoExpr: upper.autoExpr || lower.autoExpr,
-      propMode: upper.propMode !== 'none' ? upper.propMode : lower.propMode
-    });
-
-    // [CHUNK: CORE_RENDERER]
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.16;
     document.body.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xd8c3a5, 0.022);
+    scene.fog = new THREE.FogExp2(0xd8c3a5, 0.0075);
 
-    const camera = new THREE.PerspectiveCamera(44, innerWidth / innerHeight, 0.1, 100);
-    camera.position.set(4.5, 2.5, 6.0);
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 280);
+    camera.position.set(32, 24, 38);
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 1.0, 0);
+    controls.target.set(0, 1.5, 0);
     controls.enableDamping = true;
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.update();
+
+    const hemi = new THREE.HemisphereLight(0xaad0ff, 0x334155, 0.78);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xffcb85, 2.9);
+    sun.position.set(34, 36, -26);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    const sd = 54;
+    sun.shadow.camera.left = -sd; sun.shadow.camera.right = sd;
+    sun.shadow.camera.top = sd; sun.shadow.camera.bottom = -sd;
+    sun.shadow.bias = -0.0004;
+    scene.add(sun);
 
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       uniforms: {
         topColor: { value: new THREE.Color(0x1b4682) },
         midColor: { value: new THREE.Color(0x76a8d6) },
-        horizonColor: { value: new THREE.Color(0xf7bf82) },
-        sunDir: { value: new THREE.Vector3(0.6, 0.3, -0.7).normalize() },
-        sunColor: { value: new THREE.Color(0xfff1c4) }
+        horizonColor: { value: new THREE.Color(0xf7bf82) }
       },
       vertexShader: `varying vec3 vW; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vW=wp.xyz; gl_Position=projectionMatrix*viewMatrix*wp; }`,
-      fragmentShader: `
-        uniform vec3 topColor, midColor, horizonColor, sunDir, sunColor; varying vec3 vW;
-        void main(){
-          vec3 d=normalize(vW); float h=clamp(d.y,0.0,1.0);
-          vec3 col=mix(horizonColor,midColor,smoothstep(0.0,0.28,h));
-          col=mix(col,topColor,smoothstep(0.24,0.9,h));
-          float s=max(dot(d,sunDir),0.0);
-          col+=sunColor*(pow(s,32.0)*0.48+pow(s,360.0)*1.35);
-          gl_FragColor=vec4(col,1.0);
-        }`
+      fragmentShader: `uniform vec3 topColor, midColor, horizonColor; varying vec3 vW; void main(){ float h=clamp(normalize(vW).y,0.0,1.0); vec3 c=mix(horizonColor,midColor,smoothstep(0.0,0.28,h)); c=mix(c,topColor,smoothstep(0.24,0.9,h)); gl_FragColor=vec4(c,1.0); }`
     });
-    scene.add(new THREE.Mesh(new THREE.SphereGeometry(60, 24, 16), skyMat));
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(170, 24, 16), skyMat));
 
-    const hemi = new THREE.HemisphereLight(0x9ecaff, 0x263847, 0.72);
-    scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xffcb85, 2.95);
-    sun.position.set(11, 9, -9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-    const sd = 14;
-    sun.shadow.camera.left = -sd; sun.shadow.camera.right = sd;
-    sun.shadow.camera.top = sd; sun.shadow.camera.bottom = -sd;
-    sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.018;
-    scene.add(sun);
-    const rim = new THREE.DirectionalLight(0x63b0ff, 0.88);
-    rim.position.set(-8, 5, 8); scene.add(rim);
-
-    // [CHUNK: TEXTURES]
-    class PixelTex {
-      static hash(x, y, s = 1) { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); }
-      static make(w, h, draw) {
-        const c = document.createElement('canvas'); c.width = w; c.height = h;
-        const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false; draw(ctx, w, h);
-        const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter;
-        t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; return t;
+    // Procedural Textures + Bump
+    const hash = (x, y, s = 1) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); };
+    const makeTex = (w, h, fn, rep = 1) => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false; fn(ctx, w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.magFilter = t.minFilter = THREE.NearestFilter;
+      t.colorSpace = THREE.SRGBColorSpace;
+      if (rep > 1) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); }
+      return t;
+    };
+    const texGrass = makeTex(16, 16, ctx => {
+      const p = ['#3f7827','#4b8c30','#589e39','#67b344'];
+      for (let y=0;y<16;y++) for (let x=0;x<16;x++) { ctx.fillStyle = p[Math.floor(hash(x,y,1)*p.length)]; ctx.fillRect(x,y,1,1); }
+    }, 28);
+    const texStone = makeTex(16, 16, ctx => {
+      const p = ['#7d848d','#6d747d','#8c949e','#60666f'];
+      for (let y=0;y<16;y++) for (let x=0;x<16;x++) { ctx.fillStyle = p[Math.floor(hash(x,y,2)*p.length)]; ctx.fillRect(x,y,1,1); }
+      ctx.fillStyle = '#383d45'; ctx.fillRect(0,7,16,1); ctx.fillRect(0,15,16,1);
+    }, 2);
+    const texWood = makeTex(16, 16, ctx => {
+      const p = ['#a67d4c','#966e40','#b58b57','#825e34'];
+      for (let y=0;y<16;y++) for (let x=0;x<16;x++) { ctx.fillStyle = p[Math.floor(hash(Math.floor(x/3),Math.floor(y/4),3)*p.length)]; ctx.fillRect(x,y,1,1); }
+    }, 2);
+    const bumpGrain = makeTex(16, 16, ctx => {
+      for (let y=0;y<16;y++) for (let x=0;x<16;x++) {
+        const v = 110 + Math.floor(hash(Math.floor(x/2), y, 7) * 90);
+        ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x,y,1,1);
       }
-      static world() {
-        const grassTop = this.make(16, 16, ctx => {
-          const base = ['#3f7827', '#4b8c30', '#589e39', '#67b344'];
-          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-            const h = this.hash(x, y, 11); ctx.fillStyle = base[Math.floor(h * base.length)]; ctx.fillRect(x, y, 1, 1);
-            if (h > 0.94) { ctx.fillStyle = '#8ad65a'; ctx.fillRect(x, y, 1, 1); }
-          }
-        });
-        const dirt = this.make(16, 16, ctx => {
-          const b = ['#6e4b30', '#5d3e27', '#7d5738', '#4f3420'];
-          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { ctx.fillStyle = b[Math.floor(this.hash(x, y, 22) * b.length)]; ctx.fillRect(x, y, 1, 1); }
-        });
-        const grassSide = this.make(16, 16, ctx => {
-          const b = ['#6e4b30', '#5d3e27', '#7d5738', '#4f3420'], g = ['#4b8c30', '#589e39', '#67b344'];
-          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-            const oh = 2 + Math.floor(this.hash(x, 0, 33) * 3);
-            ctx.fillStyle = y < oh ? g[Math.floor(this.hash(x, y, 11) * g.length)] : y === oh ? '#2e591c' : b[Math.floor(this.hash(x, y, 22) * b.length)];
-            ctx.fillRect(x, y, 1, 1);
-          }
-        });
-        const planks = this.make(16, 16, ctx => {
-          const w = ['#a67d4c', '#966e40', '#b58b57', '#825e34'];
-          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-            ctx.fillStyle = w[Math.floor(this.hash(Math.floor(x / 3), Math.floor(y / 4), 41) * w.length)]; ctx.fillRect(x, y, 1, 1);
-          }
-          [0, 4, 8, 12].forEach(r => { ctx.fillStyle = 'rgba(255,230,190,0.14)'; ctx.fillRect(0, r, 16, 1); ctx.fillStyle = '#4a331a'; ctx.fillRect(0, r + 3, 16, 1); });
-        });
-        const stone = this.make(16, 16, ctx => {
-          const s = ['#7d848d', '#6d747d', '#8c949e', '#60666f'];
-          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { ctx.fillStyle = s[Math.floor(this.hash(x, y, 44) * s.length)]; ctx.fillRect(x, y, 1, 1); }
-          ctx.fillStyle = '#383d45'; ctx.fillRect(0, 7, 16, 1); ctx.fillRect(0, 15, 16, 1); ctx.fillRect(7, 0, 1, 7); ctx.fillRect(15, 8, 1, 7);
-        });
-        const log = this.make(16, 16, ctx => {
-          const b = ['#5c4028', '#4a321e', '#6b4c30', '#3d2817'];
-          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { ctx.fillStyle = b[Math.floor(this.hash(Math.floor(x / 2), y, 51) * b.length)]; ctx.fillRect(x, y, 1, 1); }
-        });
-        const leaves = this.make(16, 16, ctx => {
-          const g = ['#2d6120', '#3a782b', '#224d18', '#4b8f38'];
-          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { ctx.fillStyle = g[Math.floor(this.hash(x, y, 61) * g.length)]; ctx.fillRect(x, y, 1, 1); }
-        });
-        const lantern = this.make(16, 16, ctx => {
-          ctx.fillStyle = '#1f2937'; ctx.fillRect(0, 0, 16, 16);
-          ctx.fillStyle = '#ff9800'; ctx.fillRect(2, 2, 12, 12);
-          ctx.fillStyle = '#ffe082'; ctx.fillRect(4, 4, 8, 8);
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(6, 6, 4, 4);
-        });
-        return { grassTop, dirt, grassSide, planks, stone, log, leaves, lantern };
-      }
-      static char() {
-        const skin = this.make(8, 8, ctx => { const c = ['#e6b18f', '#dba37f', '#f0be9d']; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { ctx.fillStyle = c[Math.floor(this.hash(x, y, 5) * c.length)]; ctx.fillRect(x, y, 1, 1); } });
-        const hair = this.make(8, 8, ctx => { const c = ['#1d161b', '#281f26', '#140f13', '#362933']; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { ctx.fillStyle = c[Math.floor(this.hash(x, y, 9) * c.length)]; ctx.fillRect(x, y, 1, 1); } });
-        const torsoF = this.make(16, 20, ctx => {
-          ctx.fillStyle = '#1b5f6e'; ctx.fillRect(0, 0, 16, 20);
-          ctx.fillStyle = '#113e47'; ctx.fillRect(0, 0, 2, 20); ctx.fillRect(14, 0, 2, 20);
-          ctx.fillStyle = '#dba37f'; ctx.fillRect(6, 0, 4, 3);
-          ctx.fillStyle = '#4a3222'; for (let i = 0; i < 10; i++) ctx.fillRect(2 + i, i * 1.6, 2, 3);
-          ctx.fillStyle = '#2d1e15'; ctx.fillRect(0, 16, 16, 3);
-          ctx.fillStyle = '#fbbf24'; ctx.fillRect(6, 16, 4, 3); ctx.fillStyle = '#1b5f6e'; ctx.fillRect(7, 17, 2, 1);
-        });
-        const torsoB = this.make(16, 20, ctx => {
-          ctx.fillStyle = '#1b5f6e'; ctx.fillRect(0, 0, 16, 20);
-          ctx.fillStyle = '#113e47'; ctx.fillRect(0, 0, 2, 20); ctx.fillRect(14, 0, 2, 20);
-          ctx.fillStyle = '#2d1e15'; ctx.fillRect(0, 16, 16, 3);
-        });
-        const sleeve = this.make(8, 12, ctx => { ctx.fillStyle = '#1b5f6e'; ctx.fillRect(0, 0, 8, 10); ctx.fillStyle = '#113e47'; ctx.fillRect(0, 0, 2, 10); ctx.fillStyle = '#287e91'; ctx.fillRect(0, 10, 8, 2); });
-        const forearm = this.make(8, 12, ctx => { ctx.fillStyle = '#e6b18f'; ctx.fillRect(0, 0, 8, 12); ctx.fillStyle = '#3b281c'; ctx.fillRect(0, 4, 8, 4); ctx.fillStyle = '#38bdf8'; ctx.fillRect(2, 5, 4, 2); });
-        const thigh = this.make(8, 12, ctx => { ctx.fillStyle = '#263042'; ctx.fillRect(0, 0, 8, 12); ctx.fillStyle = '#1a212e'; ctx.fillRect(0, 0, 2, 12); });
-        const shin = this.make(8, 12, ctx => { ctx.fillStyle = '#263042'; ctx.fillRect(0, 0, 8, 6); ctx.fillStyle = '#1f1612'; ctx.fillRect(0, 6, 8, 6); ctx.fillStyle = '#3b2c25'; ctx.fillRect(2, 6, 4, 2); });
-        const cape = this.make(10, 16, ctx => { ctx.fillStyle = '#991b1b'; ctx.fillRect(0, 0, 10, 16); ctx.fillStyle = '#f59e0b'; ctx.fillRect(0, 0, 1, 16); ctx.fillRect(9, 0, 1, 16); ctx.fillRect(0, 15, 10, 1); ctx.fillStyle = '#fbbf24'; ctx.fillRect(4, 6, 2, 4); ctx.fillRect(3, 7, 4, 2); });
-        return { skin, hair, torsoF, torsoB, sleeve, forearm, thigh, shin, cape };
-      }
-    }
-
-    // [CHUNK: RIG]
-    class VoxelRig {
-      constructor(scene, tex) {
-        this.px = 0.0625; this.tex = tex;
-        this.root = new THREE.Group(); scene.add(this.root);
-        this.faceCanvas = document.createElement('canvas'); this.faceCanvas.width = this.faceCanvas.height = 32;
-        this.faceCtx = this.faceCanvas.getContext('2d'); this.faceCtx.imageSmoothingEnabled = false;
-        this.faceTex = new THREE.CanvasTexture(this.faceCanvas);
-        this.faceTex.magFilter = this.faceTex.minFilter = THREE.NearestFilter; this.faceTex.colorSpace = THREE.SRGBColorSpace;
-        this.lastFaceKey = '';
-        this.build();
-        this.drawFace('neutral', false, 0);
-      }
-      mat(map, roughness = 0.85, metalness = 0.0, extra = {}) {
-        return new THREE.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 0.012, roughness, metalness, ...extra });
-      }
-      drawFace(expr = 'neutral', blink = false, phase = 0) {
-        const key = `${expr}_${blink}_${phase}`; if (key === this.lastFaceKey) return; this.lastFaceKey = key;
-        const c = this.faceCtx; const r = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
-        r(0, 0, 32, 32, '#e6b18f'); r(0, 28, 32, 4, '#dba37f'); r(0, 0, 2, 32, '#d89f7a'); r(30, 0, 2, 32, '#d89f7a');
-        if (expr === 'shy' || expr === 'happy' || expr === 'smile') { r(2, 20, 6, 2, expr === 'shy' ? '#f472b6' : '#e88b7d'); r(24, 20, 6, 2, expr === 'shy' ? '#f472b6' : '#e88b7d'); }
-        r(0, 0, 32, 6, '#1d161b'); r(0, 6, 4, 10, '#1d161b'); r(28, 6, 4, 10, '#1d161b');
-        r(6, 6, 4, 4, '#1d161b'); r(12, 6, 6, 6, '#1d161b'); r(22, 6, 4, 4, '#1d161b');
-        if (expr === 'very-angry') { const vc = phase === 1 ? '#ef4444' : '#dc2626'; r(24, 4, 2, 6, vc); r(22, 6, 6, 2, vc); }
-        if (expr === 'scared' || expr === 'confused' || expr === 'shy') { r(26, 8, 2, 4, '#38bdf8'); r(26, 8, 1, 1, '#e0f2fe'); }
-        const j = (expr === 'shock' || expr === 'scared' || expr === 'very-angry') && phase === 1 ? -1 : 0, bc = '#140f13';
-        if (expr === 'shock' || expr === 'scared') { r(4, 10 + j, 8, 2, bc); r(20, 10 + j, 8, 2, bc); }
-        else if (expr === 'angry' || expr === 'very-angry' || expr === 'silent-angry' || expr === 'determined' || expr === 'charged') { r(4, 11 + j, 4, 2, bc); r(8, 13 + j, 4, 2, bc); r(24, 11 + j, 4, 2, bc); r(20, 13 + j, 4, 2, bc); }
-        else if (expr === 'serious') { r(4, 13, 8, 2, bc); r(20, 13, 8, 2, bc); }
-        else if (expr === 'sad' || expr === 'shy' || expr === 'half-hearted') { r(4, 14, 4, 2, bc); r(8, 12, 4, 2, bc); r(24, 14, 4, 2, bc); r(20, 12, 4, 2, bc); }
-        else if (expr === 'confused') { r(4, 10, 8, 2, bc); r(20, 14, 8, 2, bc); }
-        else if (expr === 'thinking' || expr === 'smirk') { r(4, 14, 8, 2, bc); r(20, 12, 8, 2, bc); }
-        else { r(4, 12, 8, 2, bc); r(20, 12, 8, 2, bc); }
-        const IRIS = '#1e3a8a', PUPIL = '#0f172a', LID = '#2e1f18', closed = blink || expr === 'blink';
-        if (closed) { r(4, 18, 8, 2, LID); r(20, 18, 8, 2, LID); }
-        else if (expr === 'sleepy' || expr === 'bored' || expr === 'half-hearted') {
-          r(4, 16, 8, 2, LID); r(20, 16, 8, 2, LID); r(4, 18, 8, 4, '#ffffff'); r(20, 18, 8, 4, '#ffffff');
-          const sx = expr === 'half-hearted' ? 2 : 0;
-          r(6 + sx, 18, 4, 4, IRIS); r(22 + sx, 18, 4, 4, IRIS); r(7 + sx, 19, 2, 2, PUPIL); r(23 + sx, 19, 2, 2, PUPIL);
-        } else if (expr === 'happy' || expr === 'smile') {
-          r(4, 18, 2, 2, LID); r(6, 16, 4, 2, LID); r(10, 18, 2, 2, LID); r(20, 18, 2, 2, LID); r(22, 16, 4, 2, LID); r(26, 18, 2, 2, LID);
-        } else if (expr === 'shock' || expr === 'scared') {
-          r(4, 14, 8, 8, '#ffffff'); r(20, 14, 8, 8, '#ffffff'); r(4, 14, 8, 1, LID); r(20, 14, 8, 1, LID);
-          r(6, 16, 4, 4, IRIS); r(22, 16, 4, 4, IRIS); r(7, 17, 2, 2, PUPIL); r(23, 17, 2, 2, PUPIL); r(6, 16, 1, 1, '#ffffff'); r(22, 16, 1, 1, '#ffffff');
-        } else {
-          r(4, 15, 8, 2, LID); r(20, 15, 8, 2, LID); r(4, 17, 8, 5, '#ffffff'); r(20, 17, 8, 5, '#ffffff');
-          const lx = (expr === 'thinking' || expr === 'shy') ? -1 : 0;
-          r(6 + lx, 17, 4, 5, IRIS); r(22 + lx, 17, 4, 5, IRIS); r(7 + lx, 18, 2, 3, PUPIL); r(23 + lx, 18, 2, 3, PUPIL);
-          r(6 + lx, 17, 2, 2, '#ffffff'); r(22 + lx, 17, 2, 2, '#ffffff');
-          if (expr === 'sad') r(4, 22, 2, 4, '#38bdf8');
-        }
-        r(15, 20, 2, 3, '#c48662'); r(14, 22, 4, 1, '#b57653');
-        const mc = '#7c2d12';
-        if (expr === 'shock') { r(12, 24, 8, 6, '#5c2214'); r(14, 24, 4, 2, '#f8fafc'); }
-        else if (expr === 'scared' || expr === 'confused') { r(10, 26, 4, 2, mc); r(14, 24, 4, 2, mc); r(18, 26, 4, 2, mc); }
-        else if (expr === 'very-angry') { r(9, 24, 14, 6, '#5c2214'); r(10, 24, 12, 2, '#f8fafc'); r(10, 28, 12, 2, '#f8fafc'); }
-        else if (expr === 'angry') { r(10, 25, 12, phase === 1 ? 4 : 2, mc); r(12, 25, 8, 1, '#f8fafc'); }
-        else if (expr === 'silent-angry' || expr === 'serious' || expr === 'determined') { r(11, 26, 10, 2, mc); }
-        else if (expr === 'charged') { r(12, 25, 8, phase === 1 ? 4 : 2, mc); }
-        else if (expr === 'happy') { r(10, 24, 12, 4, '#5c2214'); r(12, 24, 8, 2, '#f8fafc'); }
-        else if (expr === 'smile') { r(10, 24, 2, 2, mc); r(12, 26, 8, 2, mc); r(20, 24, 2, 2, mc); }
-        else if (expr === 'smirk') { r(12, 26, 6, 2, mc); r(18, 24, 4, 2, mc); }
-        else if (expr === 'sad') { r(12, 25, 8, 2, mc); r(10, 27, 2, 2, mc); r(20, 27, 2, 2, mc); }
-        else if (expr === 'thinking' || expr === 'shy') { r(13, 26, 6, 2, mc); }
-        else if (expr === 'sleepy') { r(14, 26, 4, 2, mc); }
-        else { r(12, 26, 8, 2, '#8c5338'); }
-        this.faceTex.needsUpdate = true;
-      }
-      makeLimb(x, y, upTex, lowTex, lowRough = 0.85) {
-        const px = this.px;
-        const pivot = new THREE.Group(); pivot.position.set(x, y, 0);
-        const up = new THREE.Mesh(new THREE.BoxGeometry(4 * px, 6.1 * px, 4 * px), this.mat(upTex, 0.9));
-        up.position.y = -3 * px; up.castShadow = true; pivot.add(up);
-        const joint = new THREE.Group(); joint.position.set(0, -6 * px, 0); pivot.add(joint);
-        const low = new THREE.Mesh(new THREE.BoxGeometry(4 * px, 6.1 * px, 4 * px), this.mat(lowTex, lowRough));
-        low.position.y = -3 * px; low.castShadow = true; joint.add(low);
-        const hand = new THREE.Group(); hand.position.set(0, -5 * px, 0.08); joint.add(hand);
-        return { pivot, joint, hand };
-      }
-      build() {
-        const px = this.px;
-        this.pelvis = new THREE.Group(); this.pelvis.position.set(0, 12 * px, 0); this.root.add(this.pelvis);
-        this.torso = new THREE.Group(); this.pelvis.add(this.torso);
-        const tb = this.mat(this.tex.torsoB, 0.92);
-        const torsoMesh = new THREE.Mesh(new THREE.BoxGeometry(8 * px, 12 * px, 4 * px), [tb, tb, tb, tb, this.mat(this.tex.torsoF, 0.9), tb]);
-        torsoMesh.position.y = 6 * px; torsoMesh.castShadow = true; this.torso.add(torsoMesh);
-
-        this.head = new THREE.Group(); this.head.position.set(0, 12 * px, 0); this.torso.add(this.head);
-        const sk = this.mat(this.tex.skin, 0.72), hr = this.mat(this.tex.hair, 0.88);
-        const hm = new THREE.Mesh(new THREE.BoxGeometry(8 * px, 8 * px, 8 * px), [hr, hr, hr, sk, this.mat(this.faceTex, 0.72), hr]);
-        hm.position.y = 4 * px; hm.castShadow = true; this.head.add(hm);
-        const crown = new THREE.Mesh(new THREE.BoxGeometry(8.6 * px, 2.3 * px, 8.6 * px), hr); crown.position.y = 7.3 * px; crown.castShadow = true;
-        const backHair = new THREE.Mesh(new THREE.BoxGeometry(8.7 * px, 6.2 * px, 1.8 * px), hr); backHair.position.set(0, 3.6 * px, -3.7 * px); backHair.castShadow = true;
-        const sideL = new THREE.Mesh(new THREE.BoxGeometry(1.1 * px, 6.2 * px, 6.2 * px), hr); sideL.position.set(-4.2 * px, 3.6 * px, 0.2 * px);
-        const sideR = new THREE.Mesh(new THREE.BoxGeometry(1.1 * px, 6.2 * px, 6.2 * px), hr); sideR.position.set(4.2 * px, 3.6 * px, 0.2 * px);
-        const bangMid = new THREE.Mesh(new THREE.BoxGeometry(3.0 * px, 1.6 * px, 1.1 * px), hr); bangMid.position.set(-0.5 * px, 6.6 * px, 4.1 * px); bangMid.rotation.z = 0.14;
-        const spikeTop = new THREE.Mesh(new THREE.BoxGeometry(2.4 * px, 1.6 * px, 2.2 * px), hr); spikeTop.position.set(1.0 * px, 8.6 * px, 0.8 * px); spikeTop.rotation.x = -0.3;
-        this.head.add(crown, backHair, sideL, sideR, bangMid, spikeTop);
-
-        this.armL = this.makeLimb(-6 * px, 11 * px, this.tex.sleeve, this.tex.forearm, 0.78);
-        this.armR = this.makeLimb( 6 * px, 11 * px, this.tex.sleeve, this.tex.forearm, 0.78);
-        this.legL = this.makeLimb(-2 * px, 0, this.tex.thigh, this.tex.shin, 0.52);
-        this.legR = this.makeLimb( 2 * px, 0, this.tex.thigh, this.tex.shin, 0.52);
-        this.torso.add(this.armL.pivot, this.armR.pivot);
-        this.pelvis.add(this.legL.pivot, this.legR.pivot);
-
-        // Handheld non-action props
-        this.phone = new THREE.Mesh(new THREE.BoxGeometry(1.2 * px, 2.2 * px, 0.35 * px), new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.45 }));
-        this.phone.visible = false; this.armR.hand.add(this.phone);
-        this.cup = new THREE.Mesh(new THREE.BoxGeometry(1.6 * px, 2.2 * px, 1.6 * px), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 }));
-        this.cup.visible = false; this.armR.hand.add(this.cup);
-        this.boxProp = new THREE.Mesh(new THREE.BoxGeometry(7.2 * px, 5.2 * px, 5.2 * px), new THREE.MeshStandardMaterial({ color: 0x9c6f44, roughness: 0.85 }));
-        this.boxProp.position.set(0, 6.2 * px, 5.4 * px); this.boxProp.castShadow = true; this.boxProp.visible = false;
-        this.torso.add(this.boxProp);
-
-        this.capeSegs = [];
-        const cMat = this.mat(this.tex.cape, 0.9, 0.0, { side: THREE.DoubleSide });
-        let parent = this.torso;
-        for (let i = 0; i < 4; i++) {
-          const piv = new THREE.Group();
-          piv.position.set(0, i === 0 ? 11.4 * px : -3.4 * px, i === 0 ? -2.2 * px : 0);
-          const m = new THREE.Mesh(new THREE.BoxGeometry(9.2 * px, 3.5 * px, 0.65 * px), cMat);
-          m.position.set(0, -1.7 * px, -0.3 * px); m.castShadow = true;
-          piv.add(m); parent.add(piv); this.capeSegs.push(piv); parent = piv;
-        }
-      }
-      apply(p, t, exprMode, capeOn) {
-        const L = 6 * this.px;
-        const dL = L * Math.cos(p.lLegPitch) + L * Math.cos(p.lLegPitch + p.lKnee);
-        const dR = L * Math.cos(p.rLegPitch) + L * Math.cos(p.rLegPitch + p.rKnee);
-
-        let baseY = Math.max(dL, dR);
-        if (p.anchor === 'sleep') baseY = 0.14;
-        else if (p.anchor === 'pushups') baseY = 0.13;
-        else if (p.anchor === 'chinups') baseY = 0.86; // Bottom hang height under bar (y = 2.25)
-        else if (p.anchor === 'bench') baseY = 0.50;   // Flush with bench top
-        else if (p.anchor === 'uneven') baseY = 0.60;  // Flush with ledge top
-
-        const targetY = Math.max(0.12, baseY + (p.pelvisYOffset || 0) + (p.bob || 0));
-        this.pelvis.position.set(p.pelvisX || 0, targetY, 0);
-        this.pelvis.rotation.set(p.pelvisPitch || 0, 0, (p.pelvisRoll || 0) + (p.hipRoll || 0));
-
-        this.torso.rotation.set(p.torsoPitch, p.torsoYaw, p.torsoRoll - (p.hipRoll || 0) * 0.5);
-        this.head.rotation.set(p.headPitch, p.headYaw, p.headRoll || 0);
-        this.armL.pivot.rotation.set(p.lArmPitch, 0, p.lArmRoll); this.armL.joint.rotation.x = p.lElbow;
-        this.armR.pivot.rotation.set(p.rArmPitch, 0, p.rArmRoll); this.armR.joint.rotation.x = p.rElbow;
-        this.legL.pivot.rotation.x = p.lLegPitch; this.legL.joint.rotation.x = p.lKnee;
-        this.legR.pivot.rotation.x = p.rLegPitch; this.legR.joint.rotation.x = p.rKnee;
-
-        this.phone.visible = p.propMode === 'phone';
-        this.cup.visible = p.propMode === 'cup';
-        this.boxProp.visible = p.propMode === 'box';
-
-        const activeExpr = (exprMode === 'auto') ? (p.autoExpr || 'neutral') : exprMode;
-        const blink = (t % 3.8) > 3.68;
-        const phase = Math.floor(t * 6) % 2;
-        this.drawFace(activeExpr, blink, phase);
-
-        this.capeSegs[0].visible = capeOn;
-        if (capeOn) {
-          const lift = p.anchor === 'pushups' || p.anchor === 'sleep' ? 0.02 : (0.14 + p.speed * 0.18);
-          this.capeSegs.forEach((seg, i) => {
-            const wave = Math.sin(t * 8.5 - i * 0.85) * (0.04 + p.speed * 0.032);
-            seg.rotation.x = i === 0 ? lift + wave : wave * 0.82;
-          });
-        }
-      }
-    }
-
-    // [CHUNK: WORLD_AND_PROPS]
-    const wTex = PixelTex.world();
-    const mk = (map, rough = 0.88, extra = {}) => new THREE.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 0.024, roughness: rough, ...extra });
-    const gSide = mk(wTex.grassSide);
-    const grassMats = [gSide, gSide, mk(wTex.grassTop, 0.92), mk(wTex.dirt), gSide, gSide];
-    const stoneMat = mk(wTex.stone, 0.80), plankMat = mk(wTex.planks, 0.84), logMat = mk(wTex.log, 0.95), leafMat = mk(wTex.leaves, 0.86);
-    const lanternMat = mk(wTex.lantern, 0.4, { emissive: 0xff9800, emissiveMap: wTex.lantern, emissiveIntensity: 1.5 });
-    const addBlock = (x, y, z, mat, parent = scene) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat); m.position.set(x, y - 0.5, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
-
-    for (let x = -7; x <= 6; x++) {
-      for (let z = -6; z <= 6; z++) {
-        if (x >= 2 && x <= 5 && z >= -2 && z <= 2) { addBlock(x, -1, z, stoneMat); continue; }
-        const onLoop = (x === -1 || x === 1 || z === -3 || z === 3) && x >= -1 && x <= 1 && z >= -3 && z <= 3;
-        addBlock(x, 0, z, (onLoop || (x === 0 && z >= -3 && z <= 3)) ? stoneMat : (x < -2 && z < 1 ? plankMat : grassMats));
-      }
-    }
-    for (let y = 1; y <= 4; y++) addBlock(-4, y, -4, logMat);
-    for (let x = -5; x <= -3; x++) for (let z = -5; z <= -3; z++) { addBlock(x, 4, z, leafMat); addBlock(x, 5, z, leafMat); }
-    addBlock(-4, 6, -4, leafMat);
-    addBlock(-2, 1, 2, logMat); addBlock(-2, 2, 2, lanternMat);
-    const lanternLight = new THREE.PointLight(0xffb74d, 4.2, 9, 1.7); lanternLight.position.set(-2, 1.7, 2); scene.add(lanternLight);
-
-    // Block 2 Props
-    const bench = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.5, 0.65), plankMat);
-    bench.position.set(-3.2, 0.25, 3.8); bench.castShadow = true; bench.receiveShadow = true; scene.add(bench);
-
-    const wallGroup = new THREE.Group(); wallGroup.position.set(-5.8, 0, 1.0);
-    for (let y = 1; y <= 2; y++) { addBlock(0, y, -0.5, stoneMat, wallGroup); addBlock(0, y, 0.5, stoneMat, wallGroup); }
-    scene.add(wallGroup);
-
-    const unevenLedge = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.6, 1.0), stoneMat);
-    unevenLedge.position.set(-3.2, 0.3, 1.2); unevenLedge.castShadow = true; scene.add(unevenLedge);
-
-    // Hinged Door Frame
-    const doorFrame = new THREE.Group(); doorFrame.position.set(-5.6, 0, -2.0);
-    const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.2, 0.25), logMat); jambL.position.set(0, 1.1, -0.62);
-    const jambR = jambL.clone(); jambR.position.z = 0.62;
-    const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 1.5), logMat); lintel.position.set(0, 2.15, 0);
-    const doorPivot = new THREE.Group(); doorPivot.position.set(0, 0, -0.5);
-    const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.0, 1.0), plankMat);
-    doorLeaf.position.set(0, 1.0, 0.5); doorLeaf.castShadow = true;
-    const knob = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.12, 0.12), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8 }));
-    knob.position.set(0.08, 0.95, 0.85);
-    doorPivot.add(doorLeaf, knob); doorFrame.add(jambL, jambR, lintel, doorPivot); scene.add(doorFrame);
-
-    // Pull-up bar (Top bar at y = 2.25)
-    const barGroup = new THREE.Group(); barGroup.position.set(0.2, 0, -4.6);
-    const postL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.4, 0.16), logMat); postL.position.set(-0.7, 1.2, 0);
-    const postR = postL.clone(); postR.position.x = 0.7;
-    const topBar = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 0.12), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.3 }));
-    topBar.position.set(0, 2.25, 0);
-    barGroup.add(postL, postR, topBar); scene.add(barGroup);
-
-    // Shaking Table / Desk prop
-    const tableBasePos = new THREE.Vector3(-3.2, 0, -1.6);
-    const tableGroup = new THREE.Group(); tableGroup.position.copy(tableBasePos);
-    const tableTop = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 0.85), plankMat);
-    tableTop.position.set(0, 0.82, 0); tableTop.castShadow = true; tableTop.receiveShadow = true;
-    const legGeo = new THREE.BoxGeometry(0.14, 0.78, 0.14);
-    [[-0.58,-0.32],[0.58,-0.32],[-0.58,0.32],[0.58,0.32]].forEach(([lx,lz]) => {
-      const l = new THREE.Mesh(legGeo, logMat); l.position.set(lx, 0.39, lz); l.castShadow = true; tableGroup.add(l);
     });
-    const tableMug = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.14), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
-    tableMug.position.set(0.38, 0.98, 0.12);
-    tableGroup.add(tableTop, tableMug);
-    scene.add(tableGroup);
 
-    let tableShake = 0;
-
-    // Interactive Wave & Caustic Water
-    const causticBedMat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { time: { value: 0 }, waves: { value: 1.0 }, turb: { value: 0.5 }, tint: { value: new THREE.Color(0x63e8ff) } },
-      vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-      fragmentShader: `
-        uniform float time, waves, turb; uniform vec3 tint; varying vec2 vUv;
-        float net(vec2 p, float t){ float a=sin(p.x*4.7+t*(1.2+turb*0.8)+sin(p.y*2.4-t*1.1)); float b=cos(p.y*5.1-t*(1.1+turb*0.7)+cos(p.x*2.6+t*1.4)); return pow(clamp(1.0-abs(a+b)*0.55,0.0,1.0),4.0); }
-        void main(){ float wAmt=clamp(waves,0.15,2.0); float c=(net(vUv*4.5,time)+net(vUv*6.8+2.3,time*1.3)*(0.45+0.4*turb))*(0.45+0.35*wAmt); gl_FragColor=vec4(tint*c*0.65,c*0.72); }`
-    });
-    const causticBed = new THREE.Mesh(new THREE.PlaneGeometry(4, 5), causticBedMat);
-    causticBed.rotation.x = -Math.PI / 2; causticBed.position.set(3.5, -0.98, 0); scene.add(causticBed);
-
-    const waterMat = new THREE.ShaderMaterial({
-      transparent: true,
-      uniforms: {
-        time: { value: 0 }, waves: { value: 1.0 }, turb: { value: 0.5 },
-        sunDir: { value: new THREE.Vector3(0.6, 0.35, -0.7).normalize() },
-        sunColor: { value: new THREE.Color(0xffdfa8) },
-        absorb: { value: new THREE.Vector3(0.6, 0.1, 0.055) }
-      },
-      vertexShader: `
-        uniform float time, waves, turb; varying vec2 vUv; varying vec3 vW;
-        void main(){
-          vUv=uv; vec3 p=position; float h=0.0;
-          for(int i=0;i<8;i++){
-            float fi=float(i), ang=fi*2.39996; vec2 dir=vec2(cos(ang),sin(ang)), side=vec2(-dir.y,dir.x);
-            float k=1.6+fi*0.75, sb=i>3?(0.4+1.3*turb):1.0;
-            float pb=0.37*k*dot(side,p.xy)+(0.7+0.6*turb)*time+fi*7.1;
-            h+=(0.022*waves*sb/(1.0+fi*0.38))*sin(k*dot(dir,p.xy)-(2.0+fi*0.45)*time+1.2*sin(pb));
-          }
-          p.z+=h; vec4 wp=modelMatrix*vec4(p,1.0); vW=wp.xyz; gl_Position=projectionMatrix*viewMatrix*wp;
-        }`,
-      fragmentShader: `
-        uniform float time, waves, turb; uniform vec3 sunDir, sunColor, absorb; varying vec2 vUv; varying vec3 vW;
-        void main(){
-          vec2 p=vUv*12.0; float gx=0.0, gz=0.0;
-          for(int i=0;i<6;i++){ float fi=float(i), ang=fi*2.39996+0.4; vec2 d=vec2(cos(ang),sin(ang)); float c=cos(dot(d,p)*(1.2+fi*0.35)-time*(1.8+fi*(0.28+0.18*turb)))*(0.055*waves/(1.0+fi*0.35)); gx+=c*d.x; gz+=c*d.y; }
-          vec3 n=normalize(vec3(-gx,1.0,-gz)), v=normalize(cameraPosition-vW);
-          float fres=0.025+0.975*pow(1.0-max(dot(v,n),0.0),4.6);
-          float edge=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));
-          vec3 T=exp(-absorb*mix(0.22,2.5,smoothstep(0.0,0.36,edge)));
-          vec3 col=mix(mix(vec3(0.015,0.19,0.32),vec3(0.16,0.66,0.72),clamp(T.r,0.0,1.0)),sunColor*0.48+vec3(0.12,0.28,0.56),fres*0.65)+sunColor*pow(max(dot(n,normalize(sunDir+v)),0.0),180.0)*1.9;
-          col=mix(col,vec3(0.9,0.97,1.0),(1.0-smoothstep(0.0,0.032,edge))*0.6);
-          gl_FragColor=vec4(col,mix(0.50,0.85,smoothstep(0.0,0.25,edge)));
-        }`
-    });
-    const water = new THREE.Mesh(new THREE.PlaneGeometry(4, 5, 36, 36), waterMat);
-    water.rotation.x = -Math.PI / 2; water.position.set(3.5, -0.14, 0); scene.add(water);
-
-    const rig = new VoxelRig(scene, PixelTex.char());
-
-    // [CHUNK: POSES]
-    const POSES = {
-      // [CHUNK: LOCOMOTION]
-      idle: t => applyBreath(poseBase('neutral', { lLegPitch: -0.05, lKnee: 0.1, rLegPitch: 0.05, rKnee: 0.08 }), t),
-      walk: t => {
-        const ph = t * 6.4, s = Math.sin(ph), c = Math.cos(ph);
-        return poseBase('serious', { speed: 1.6, torsoPitch: 0.07, torsoYaw: -s * 0.09, hipRoll: c * 0.035, bob: Math.abs(c) * 0.032, lLegPitch: s * 0.56, lKnee: Math.max(0, c) * 0.62 + 0.08, rLegPitch: -s * 0.56, rKnee: Math.max(0, -c) * 0.62 + 0.08, lArmPitch: -s * 0.48, lElbow: -0.22 - Math.max(0, s) * 0.28, rArmPitch: s * 0.48, rElbow: -0.22 - Math.max(0, -s) * 0.28 });
-      },
-      run: t => {
-        const ph = t * 11.2, s = Math.sin(ph), c = Math.cos(ph);
-        return poseBase('determined', { speed: 4.8, torsoPitch: 0.28 + Math.abs(s) * 0.04, torsoYaw: -s * 0.18, headPitch: -0.22, hipRoll: c * 0.06, bob: Math.abs(s) * 0.075, lLegPitch: s * 1.02, lKnee: Math.max(0, c) * 1.18 + 0.16, rLegPitch: -s * 1.02, rKnee: Math.max(0, -c) * 1.18 + 0.16, lArmPitch: -s * 0.96 - 0.12, lElbow: -1.08, rArmPitch: s * 0.96 - 0.12, rElbow: -1.08 });
-      },
-      sneak: t => {
-        const s = Math.sin(t * 4.5);
-        return poseBase('thinking', { speed: 0.9, torsoPitch: 0.36, headPitch: -0.26, lLegPitch: -0.42 + s * 0.32, lKnee: 0.85, rLegPitch: -0.42 - s * 0.32, rKnee: 0.85, lArmPitch: -0.35 - s * 0.22, lElbow: -0.65, rArmPitch: -0.35 + s * 0.22, rElbow: -0.65 });
-      },
-
-      // [CHUNK: GESTURES]
-      wave: t => poseBase('smile', { rArmPitch: -2.4, rArmRoll: 0.35 + Math.sin(t * 9) * 0.35, rElbow: -0.5, headRoll: Math.sin(t * 3) * 0.08 }),
-      point: () => poseBase('determined', { torsoYaw: 0.2, rArmPitch: -1.55, rElbow: -0.1, headYaw: 0.15 }),
-      raise_hand: () => poseBase('neutral', { rArmPitch: -2.85, rElbow: -0.2, headPitch: -0.1 }),
-      talk_loop: t => applyBreath(poseBase('smile', { headPitch: Math.sin(t * 4.2) * 0.08, rArmPitch: -0.65 + Math.sin(t * 5.2) * 0.18, rElbow: -0.85, lArmPitch: -0.45 + Math.cos(t * 4.6) * 0.14, lElbow: -0.7 }), t),
-      nod_yes: t => poseBase('smile', { headPitch: Math.sin(t * 7.5) * 0.28 }),
-      shake_no: t => poseBase('serious', { headYaw: Math.sin(t * 8.0) * 0.35 }),
-      look_around: t => poseBase('confused', { headYaw: Math.sin(t * 1.9) * 0.72, torsoYaw: Math.sin(t * 1.9) * 0.25 }),
-      turn_back_glance: () => poseBase('serious', { torsoYaw: -0.25, headYaw: 1.05, headPitch: -0.05 }),
-
-      // [CHUNK: JUMPS_AND_ACROBATICS] — Smooth continuous angle wrap
-      jump_normal: t => {
-        const u = (t % 1.2) / 1.2;
-        if (u < 0.2) return crouchBase(poseBase('determined'), 0.65);
-        if (u < 0.8) { const arc = Math.sin(((u - 0.2) / 0.6) * Math.PI); return poseBase('determined', { pelvisYOffset: arc * 0.85, lLegPitch: -0.35, lKnee: 0.7, rLegPitch: 0.25, rKnee: 0.45, lArmPitch: -1.4, rArmPitch: -1.4 }); }
-        return crouchBase(poseBase('determined'), 0.45);
-      },
-      jump_high: t => {
-        const u = (t % 1.4) / 1.4;
-        if (u < 0.22) return crouchBase(poseBase('determined'), 0.9);
-        const arc = Math.sin(clamp((u - 0.22) / 0.72, 0, 1) * Math.PI);
-        return poseBase('charged', { pelvisYOffset: arc * 1.35, lLegPitch: -0.75 * arc, lKnee: 1.45 * arc, rLegPitch: -0.75 * arc, rKnee: 1.45 * arc, lArmPitch: -2.4, rArmPitch: -2.4 });
-      },
-      jump_forward: t => {
-        const u = (t % 1.3) / 1.3; const arc = Math.sin(u * Math.PI);
-        return poseBase('determined', { pelvisYOffset: arc * 0.78, torsoPitch: 0.45, lLegPitch: -0.6, lKnee: 0.8, rLegPitch: 0.55, rKnee: 0.25, lArmPitch: -1.5, rArmPitch: 0.8 });
-      },
-      jump_landing_hero: () => crouchBase(poseBase('determined', { rArmPitch: -0.45, rElbow: -0.2, lArmPitch: 0.65, lElbow: -0.7, torsoPitch: 0.6, headPitch: -0.48 }), 0.95),
-      flip: t => {
-        const u = (t % 1.2) / 1.2; const arc = Math.sin(u * Math.PI);
-        return poseBase('determined', { pelvisYOffset: arc * 1.15, pelvisPitch: u * Math.PI * 2, lLegPitch: -0.9, lKnee: 1.6, rLegPitch: -0.9, rKnee: 1.6, lArmPitch: -0.8, lElbow: -1.3, rArmPitch: -0.8, rElbow: -1.3 });
-      },
-      roll: t => {
-        const u = (t % 1.2) / 1.2;
-        return poseBase('determined', { pelvisYOffset: 0.12 * Math.sin(u * Math.PI), pelvisPitch: easeInOut(u) * Math.PI * 2, lLegPitch: -1.0, lKnee: 1.7, rLegPitch: -1.0, rKnee: 1.7, lArmPitch: -0.6, lElbow: -1.2, rArmPitch: -0.6, rElbow: -1.2 });
-      },
-      duck: () => crouchBase(poseBase('shock'), 0.85),
-      shock_jump: t => { const arc = Math.abs(Math.sin(t * 7)) * 0.42; return mirrorArms(poseBase('shock', { pelvisYOffset: arc, lLegPitch: -0.35, lKnee: 0.8, rLegPitch: -0.35, rKnee: 0.8 }), -2.1, 0.5, -0.5); },
-
-      // [CHUNK: CALISTHENICS] — Ground-Locked Pushups & Bar-Locked Chinups
-      pushups: t => {
-        const k = (Math.sin(t * 3.8) + 1) * 0.5;
-        return poseBase('determined', {
-          anchor: 'pushups',
-          pelvisPitch: 1.38 - k * 0.18,
-          pelvisYOffset: k * 0.24,
-          torsoPitch: 0,
-          headPitch: -1.15 + k * 0.1,
-          lArmPitch: -1.52, rArmPitch: -1.52,
-          lArmRoll: -0.22, rArmRoll: 0.22,
-          lElbow: -1.35 + k * 1.12, rElbow: -1.35 + k * 1.12,
-          lLegPitch: 0, rLegPitch: 0, lKnee: 0.08, rKnee: 0.08
-        });
-      },
-      chinups: t => {
-        const k = (Math.sin(t * 3.0) + 1) * 0.5;
-        return mirrorArms(poseBase('serious', {
-          anchor: 'chinups',
-          pelvisYOffset: k * 0.56,
-          headPitch: -0.15 + k * 0.15,
-          lKnee: 0.28 + k * 0.18, rKnee: 0.28 + k * 0.18
-        }), -2.98 + k * 0.62, 0.16, -0.12 - k * 1.52);
-      },
-
-      // [CHUNK: WORLD_INTERACTION]
-      climb: t => { const s = Math.sin(t * 5.2); return poseBase('determined', { lArmPitch: -2.2 + s * 0.55, lElbow: -0.45, rArmPitch: -2.2 - s * 0.55, rElbow: -0.45, lLegPitch: -0.55 - s * 0.45, lKnee: 0.85, rLegPitch: -0.55 + s * 0.45, rKnee: 0.85 }); },
-      door_open: t => { const u = (t % 2.2) / 2.2; const k = easeInOut(clamp((u - 0.15) / 0.55, 0, 1)); return poseBase('neutral', { anchor: 'door', rArmPitch: lerp(-1.3, -0.9, k), rElbow: -0.35, torsoYaw: lerp(0, 0.3, k) }); },
-      door_close: t => { const u = (t % 2.2) / 2.2; const k = easeInOut(clamp((u - 0.15) / 0.55, 0, 1)); return poseBase('neutral', { anchor: 'door', rArmPitch: lerp(-0.9, -1.3, k), rElbow: -0.25 }); },
-      pickup_ground: t => { const k = (Math.sin(t * 2.5) + 1) * 0.5; return crouchBase(poseBase('neutral', { rArmPitch: lerp(-0.2, -1.5, k), torsoPitch: k * 0.55 }), k * 0.75); },
-      throw_item: t => { const u = (t % 1.4) / 1.4; const k = easeInOut(clamp((u - 0.3) / 0.35, 0, 1)); return poseBase('determined', { torsoYaw: lerp(-0.45, 0.55, k), rArmPitch: lerp(-2.6, -1.1, k), rElbow: lerp(-0.8, -0.1, k) }); },
-      catch_item: t => poseBase('shock', { rArmPitch: -1.6 + Math.sin(t * 5) * 0.1, rElbow: -0.6, lArmPitch: -1.2, lElbow: -0.8 }),
-      drink_eat: t => poseBase('smile', { propMode: 'cup', rArmPitch: -1.45, rElbow: -1.45 + Math.sin(t * 3.2) * 0.12, headPitch: -0.22 }),
-
-      // [CHUNK: SIT_VARIATIONS]
-      sit_bench: t => applyBreath(poseBase('neutral', { anchor: 'bench', lLegPitch: -1.5, lKnee: 1.5, rLegPitch: -1.5, rKnee: 1.5, lArmPitch: -0.45, lElbow: -0.65, rArmPitch: -0.45, rElbow: -0.65 }), t, 0.012),
-      sit_ground_cross: t => applyBreath(poseBase('thinking', { pelvisYOffset: -0.64, lLegPitch: -1.5, lKnee: 1.9, rLegPitch: -1.5, rKnee: 1.9, lArmPitch: -0.35, lElbow: -0.8, rArmPitch: -0.35, rElbow: -0.8 }), t, 0.012),
-      sit_ground_knee: t => applyBreath(poseBase('half-hearted', { pelvisYOffset: -0.64, lLegPitch: -1.55, lKnee: 1.75, rLegPitch: -1.1, rKnee: 0.3, rArmPitch: -1.0, rElbow: -0.95 }), t, 0.012),
-      sit_ground_slump: t => applyBreath(poseBase('sad', { pelvisYOffset: -0.64, torsoPitch: 0.42, headPitch: 0.32, lLegPitch: -1.45, lKnee: 1.6, rLegPitch: -1.45, rKnee: 1.6 }), t, 0.014),
-      sit_uneven: t => applyBreath(poseBase('neutral', { anchor: 'uneven', lLegPitch: -1.55, lKnee: 1.2, rLegPitch: -1.1, rKnee: 0.65, lArmPitch: -0.5, lElbow: -0.6 }), t, 0.012),
-
-      // [CHUNK: SLEEP_VARIATIONS]
-      sleep_back: t => applyBreath(poseBase('sleepy', { anchor: 'sleep', pelvisPitch: -Math.PI / 2, lArmRoll: -0.22, rArmRoll: 0.22 }), t, 0.02),
-      sleep_side: t => applyBreath(poseBase('sleepy', { anchor: 'sleep', pelvisPitch: -Math.PI / 2, pelvisRoll: 1.15, lLegPitch: -0.35, lKnee: 0.65, rLegPitch: -0.55, rKnee: 0.85, lArmPitch: -0.8, lElbow: -0.9 }), t, 0.02),
-      sleep_arm: t => applyBreath(poseBase('sleepy', { anchor: 'sleep', pelvisPitch: -Math.PI / 2, rArmPitch: -2.6, rElbow: -1.5, lArmRoll: -0.25 }), t, 0.02),
-      desk_nap: t => applyBreath(poseBase('sleepy', { anchor: 'table', pelvisYOffset: -0.22, torsoPitch: 1.02, headPitch: -0.22, headRoll: 0.28, lLegPitch: -1.5, lKnee: 1.5, rLegPitch: -1.5, rKnee: 1.5, lArmPitch: -1.35, lElbow: -1.2, rArmPitch: -1.35, rElbow: -1.2 }), t, 0.015),
-
-      // [CHUNK: WALL_AND_LEAN]
-      wall_lean: t => applyBreath(poseBase('bored', { anchor: 'wall', torsoPitch: -0.1, lLegPitch: -0.15, lKnee: 0.25, rLegPitch: -0.35, rKnee: 0.72, lArmPitch: -0.9, lArmRoll: 0.35, lElbow: -1.2, rArmPitch: -0.9, rArmRoll: -0.35, rElbow: -1.2 }), t, 0.012),
-      wall_pressed: () => poseBase('scared', { anchor: 'wall', torsoPitch: 0, headYaw: 0.75, lArmRoll: -0.9, lElbow: -0.8, rArmRoll: 0.9, rElbow: -0.8 }),
-      lean_over: t => applyBreath(poseBase('thinking', { anchor: 'table', torsoPitch: 0.68, headPitch: -0.45, lArmPitch: -1.12, lElbow: -0.32, rArmPitch: -1.12, rElbow: -0.32 }), t, 0.012),
-
-      // [CHUNK: ANIME_MOST_REPEATED]
-      arms_crossed: t => applyBreath(poseBase('serious', { lArmPitch: -0.95, lArmRoll: 0.42, lElbow: -1.25, rArmPitch: -0.95, rArmRoll: -0.42, rElbow: -1.25 }), t),
-      chin_think: t => applyBreath(poseBase('thinking', { headRoll: 0.14, rArmPitch: -1.55, rElbow: -1.6, lArmPitch: -0.7, lElbow: -1.1 }), t),
-      head_scratch: t => poseBase('confused', { headRoll: -0.12, rArmPitch: -2.4, rElbow: -1.45 + Math.sin(t * 7) * 0.15 }),
-      salute: () => poseBase('smile', { rArmPitch: -2.15, rElbow: -1.6, rArmRoll: 0.15 }),
-      dramatic_point: () => poseBase('determined', { torsoYaw: 0.42, headYaw: -0.25, rArmPitch: -1.58, rElbow: 0, lArmPitch: 0.35, lLegPitch: -0.25, lKnee: 0.3, rLegPitch: 0.28 }),
-      facepalm: () => poseBase('half-hearted', { headPitch: 0.25, rArmPitch: -1.75, rElbow: -1.55 }),
-      shrug: () => mirrorArms(poseBase('confused', { headRoll: 0.18 }), -0.75, 0.52, -0.9),
-      sweat_wipe: t => poseBase('half-hearted', { rArmPitch: -1.85, rElbow: -1.3 + Math.sin(t * 5) * 0.25 }),
-
-      // [CHUNK: ANIME_COMEDY]
-      panic_flail: t => mirrorArms(poseBase('scared', { headYaw: Math.sin(t * 18) * 0.3, torsoRoll: Math.sin(t * 12) * 0.1 }), -2.6 + Math.sin(t * 22) * 0.4, 0.45, -0.25),
-      anime_fall: () => poseBase('shock', { anchor: 'sleep', pelvisPitch: Math.PI / 2, lArmPitch: -2.8, rArmPitch: -2.8 }),
-      bow_panic: t => poseBase('shy', { torsoPitch: 1.05 + Math.abs(Math.sin(t * 9)) * 0.22, headPitch: 0.2, lArmRoll: -0.05, rArmRoll: 0.05 }),
-      dramatic_gasp: () => mirrorArms(poseBase('shock', { torsoPitch: -0.18, headPitch: -0.12 }), -1.85, 0.28, -1.5),
-      table_slam: t => {
-        const u = (t % 1.2) / 1.2;
-        if (u > 0.38 && u < 0.44) tableShake = 0.22;
-        const slam = u < 0.38 ? 0 : 1;
-        return mirrorArms(poseBase('angry', { anchor: 'table', torsoPitch: slam ? 0.52 : -0.18, headPitch: slam ? -0.35 : -0.1 }), slam ? -1.10 : -2.45, 0.22, slam ? -0.12 : -0.85);
-      },
-      sneaky_tiptoe: t => { const s = Math.sin(t * 6); return poseBase('smirk', { speed: 1.0, torsoPitch: 0.22, lLegPitch: -0.5 + s * 0.4, lKnee: 1.1, rLegPitch: -0.5 - s * 0.4, rKnee: 1.1, lArmPitch: -0.9, lElbow: -1.4, rArmPitch: -0.9, rElbow: -1.4 }); },
-      dramatic_freeze: () => mirrorArms(poseBase('shock', { torsoPitch: -0.15 }), -1.1, 0.4, -0.5),
-      chibi_run: t => { const s = Math.sin(t * 14); return mirrorArms(poseBase('scared', { speed: 3.5, torsoPitch: 0.3, bob: Math.abs(s) * 0.09, lLegPitch: s * 1.1, lKnee: 1.2, rLegPitch: -s * 1.1, rKnee: 1.2 }), -1.6 + s * 0.3, 0.75, -0.4); },
-
-      // [CHUNK: SLICE_OF_LIFE]
-      phone_scroll: t => poseBase('neutral', { propMode: 'phone', headPitch: 0.38, rArmPitch: -1.05, rElbow: -1.15 + Math.sin(t * 4) * 0.04 }),
-      carry_box: t => applyBreath(poseBase('neutral', { propMode: 'box', lArmPitch: -1.1, lElbow: -0.65, rArmPitch: -1.1, rElbow: -0.65 }), t),
-      stretch_yawn: () => mirrorArms(poseBase('sleepy', { torsoPitch: -0.22, headPitch: -0.2 }), -2.9, 0.22, -0.2),
-      dramatic_turn_coat: t => poseBase('serious', { torsoYaw: Math.sin(t * 3) * 0.85, rArmPitch: -1.2, rArmRoll: 0.7 }),
-
-      // [CHUNK: GROUND_AND_RECOVERY]
-      stumble_back: t => poseBase('shock', { torsoPitch: -0.28, lLegPitch: 0.35, rLegPitch: -0.45, rKnee: 0.55, lArmPitch: -0.9, rArmPitch: -1.3 }),
-      knockdown_getup: t => { const u = (t % 2.4) / 2.4; if (u < 0.45) return poseBase('sad', { anchor: 'sleep', pelvisPitch: -Math.PI / 2 }); return crouchBase(poseBase('determined'), (1 - (u - 0.45) / 0.55)); },
-      kneel_one_knee: t => applyBreath(poseBase('sad', { pelvisYOffset: -0.38, lLegPitch: -1.5, lKnee: 1.5, rLegPitch: 0.15, rKnee: 1.55, torsoPitch: 0.25 }), t),
-      crawl_stealth: t => { const s = Math.sin(t * 5); return poseBase('determined', { anchor: 'sleep', pelvisPitch: 1.25, pelvisYOffset: 0.1, lArmPitch: -1.4 + s * 0.4, rArmPitch: -1.4 - s * 0.4, lLegPitch: -0.6 - s * 0.3, lKnee: 1.2, rLegPitch: -0.6 + s * 0.3, rKnee: 1.2 }); },
-      injured_clutch: t => applyBreath(poseBase('sad', { torsoPitch: 0.28, torsoRoll: 0.12, rArmPitch: -0.9, rArmRoll: -0.4, rElbow: -1.35 }), t, 0.025)
+    const M = {
+      grass:   new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.94 }),
+      stone:   new THREE.MeshStandardMaterial({ map: texStone, bumpMap: texStone, bumpScale: 0.025, roughness: 0.85 }),
+      wood:    new THREE.MeshStandardMaterial({ map: texWood, bumpMap: texWood, bumpScale: 0.02, roughness: 0.78 }),
+      darkOak: new THREE.MeshStandardMaterial({ color: 0x3a2415, bumpMap: bumpGrain, bumpScale: 0.02, roughness: 0.82 }),
+      walnut:  new THREE.MeshStandardMaterial({ color: 0x5c3920, bumpMap: bumpGrain, bumpScale: 0.018, roughness: 0.72 }),
+      pine:    new THREE.MeshStandardMaterial({ color: 0xc89f68, bumpMap: bumpGrain, bumpScale: 0.014, roughness: 0.75 }),
+      marble:  new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.42 }),
+      white:   new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55 }),
+      shrine:  new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.65 }),
+      redVel:  new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.92 }),
+      blue:    new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.88 }),
+      teal:    new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.86 }),
+      slate:   new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 }),
+      tatami:  new THREE.MeshStandardMaterial({ color: 0x9ca668, roughness: 0.95 }),
+      straw:   new THREE.MeshStandardMaterial({ color: 0xc8a44d, roughness: 0.96 }),
+      orange:  new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.55 }),
+      sakura:  new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: 0.85 }),
+      leaf:    new THREE.MeshStandardMaterial({ color: 0x2d6a2e, roughness: 0.88 }),
+      pineLf:  new THREE.MeshStandardMaterial({ color: 0x1b4332, roughness: 0.9 }),
+      bamboo:  new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.6 }),
+      metal:   new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.75, roughness: 0.35 }),
+      chrome:  new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.9, roughness: 0.2 }),
+      gold:    new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.88, roughness: 0.2 }),
+      glass:   new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45, roughness: 0.1 }),
+      glow:    new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xff9800, emissiveIntensity: 1.5 }),
+      vend:    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0x38bdf8, emissiveIntensity: 0.45 }),
+      screen:  new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.85 }),
+      chalk:   new THREE.MeshStandardMaterial({ color: 0x1b4332, roughness: 0.95 }),
+      roofBlk: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }),
+      fire:    new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xff6b00, emissiveIntensity: 2.2 })
     };
 
-    const ANCHORS = {
-      bench:   { x: -3.2,  z: 3.85,  ry: 0 },
-      wall:    { x: -5.06, z: 1.0,   ry: Math.PI / 2 },
-      uneven:  { x: -3.2,  z: 1.2,   ry: 0 },
-      door:    { x: -4.85, z: -2.0,  ry: -Math.PI / 2 },
-      chinups: { x: 0.2,   z: -4.6,  ry: 0 },
-      table:   { x: -3.2,  z: -0.78, ry: Math.PI }
+    const box = (w, h, d, mat, x, y, z, p = scene) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+      p.add(m); return m;
+    };
+    const cyl = (rt, rb, h, seg, mat, x, y, z, p = scene) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+      p.add(m); return m;
+    };
+    const addLabel = (text, x, y, z) => {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 48;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(11,15,24,0.84)'; ctx.fillRect(0, 0, 256, 48);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(1, 1, 254, 46);
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18px system-ui, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 128, 24);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+      sp.position.set(x, y, z); sp.scale.set(4.8, 0.88, 1); scene.add(sp);
     };
 
+    // Base Ground & Zone Pads
+    box(106, 1, 86, M.grass, 0, -0.5, 0);
+    box(30, 0.08, 10, M.marble, -22, 0.04, 20);  // Seating
+    box(34, 0.08, 10, M.wood,    16, 0.04, 20);  // Tables & Desks
+    box(28, 0.08, 10, M.stone,  -22, 0.04, 5);   // Beds & Futons
+    box(34, 0.08, 10, M.wood,    16, 0.04, 5);   // Storage, Street & Props
+    addLabel('CHAIRS & BENCHES (9)', -22, 3.8, 20);
+    addLabel('TABLES, DESKS, SOFA & BAR (7)', 16, 3.8, 20);
+    addLabel('BEDS & FUTONS (5)', -22, 3.8, 5);
+    addLabel('PROPS, VENDING, WEAPONS & FIRE (11)', 16, 3.8, 5);
+    addLabel('TREES & NATURE (5)', -26, 7.6, -15);
+    addLabel('BUILDINGS, TEMPLE & PAGODA (6)', 12, 10.2, -19);
+
+    // 1. CHAIRS & BENCHES (9 Types)
+    // Royal Throne
+    { const g = new THREE.Group(); g.position.set(-34, 0.08, 20); scene.add(g);
+      box(1.5,0.22,1.5,M.stone,0,0.11,0,g); box(1.1,0.5,0.9,M.stone,0,0.47,0,g); box(0.9,0.14,0.75,M.redVel,0,0.75,0.04,g);
+      box(1.12,1.8,0.2,M.stone,0,1.5,-0.35,g); box(0.8,1.3,0.08,M.redVel,0,1.48,-0.22,g);
+      box(0.2,0.65,0.9,M.stone,-0.5,0.9,0,g); box(0.2,0.65,0.9,M.stone,0.5,0.9,0,g);
+      box(1.2,0.14,0.24,M.gold,0,2.45,-0.35,g); box(0.28,0.34,0.16,M.gold,0,2.68,-0.35,g);
+      box(0.16,0.2,0.16,M.gold,-0.5,1.3,0.35,g); box(0.16,0.2,0.16,M.gold,0.5,1.3,0.35,g); }
+    // Office Chair
+    { const g = new THREE.Group(); g.position.set(-31, 0.08, 20); scene.add(g);
+      cyl(0.06,0.06,0.42,8,M.chrome,0,0.24,0,g);
+      [0,1.25,2.5,3.75,5].forEach(a => { const b = box(0.55,0.06,0.06,M.metal,Math.cos(a)*0.24,0.06,Math.sin(a)*0.24,g); b.rotation.y = -a; });
+      box(0.62,0.1,0.6,M.slate,0,0.48,0,g); box(0.58,0.68,0.1,M.slate,0,0.88,-0.26,g);
+      box(0.08,0.06,0.38,M.metal,-0.34,0.68,-0.02,g); box(0.08,0.06,0.38,M.metal,0.34,0.68,-0.02,g); }
+    // Gaming Chair
+    { const g = new THREE.Group(); g.position.set(-28.2, 0.08, 20); scene.add(g);
+      cyl(0.06,0.06,0.42,8,M.metal,0,0.24,0,g); box(0.66,0.12,0.64,M.redVel,0,0.48,0,g);
+      box(0.62,1.05,0.12,M.metal,0,1.02,-0.28,g); box(0.42,0.92,0.04,M.redVel,0,1.02,-0.2,g);
+      box(0.32,0.16,0.1,M.redVel,0,1.42,-0.16,g); box(0.36,0.14,0.08,M.redVel,0,0.72,-0.16,g);
+      box(0.1,0.26,0.08,M.metal,-0.36,0.62,0,g); box(0.1,0.26,0.08,M.metal,0.36,0.62,0,g); }
+    // Wooden Dining Chair
+    { const g = new THREE.Group(); g.position.set(-25.4, 0.08, 20); scene.add(g);
+      [[-0.22,-0.22],[0.22,-0.22],[-0.22,0.22],[0.22,0.22]].forEach(([lx,lz]) => box(0.06,0.48,0.06,M.darkOak,lx,0.24,lz,g));
+      box(0.54,0.06,0.52,M.walnut,0,0.5,0,g);
+      box(0.06,0.56,0.06,M.darkOak,-0.22,0.78,-0.22,g); box(0.06,0.56,0.06,M.darkOak,0.22,0.78,-0.22,g);
+      box(0.5,0.1,0.04,M.walnut,0,0.98,-0.22,g); box(0.5,0.08,0.04,M.walnut,0,0.78,-0.22,g); }
+    // Classroom Chair
+    { const g = new THREE.Group(); g.position.set(-23.0, 0.08, 20); scene.add(g);
+      [[-0.2,-0.2],[0.2,-0.2],[-0.2,0.2],[0.2,0.2]].forEach(([lx,lz]) => box(0.04,0.44,0.04,M.chrome,lx,0.22,lz,g));
+      box(0.48,0.05,0.46,M.pine,0,0.46,0,g); box(0.46,0.32,0.05,M.pine,0,0.78,-0.21,g); }
+    // Tavern Stool
+    { const g = new THREE.Group(); g.position.set(-20.8, 0.08, 20); scene.add(g);
+      cyl(0.24,0.24,0.08,10,M.pine,0,0.62,0,g);
+      [[-0.16,-0.16],[0.16,-0.16],[-0.16,0.16],[0.16,0.16]].forEach(([lx,lz]) => box(0.06,0.6,0.06,M.darkOak,lx,0.3,lz,g)); }
+    // Zabuton
+    { const g = new THREE.Group(); g.position.set(-18.6, 0.08, 20); scene.add(g);
+      box(0.82,0.12,0.82,M.teal,0,0.06,0,g); box(0.12,0.13,0.12,M.gold,0,0.06,0,g); }
+    // Park Bench
+    { const g = new THREE.Group(); g.position.set(-15.2, 0.08, 20); scene.add(g);
+      [-1.05, 1.05].forEach(bx => { box(0.12,0.52,0.6,M.metal,bx,0.26,0,g); box(0.1,0.6,0.1,M.metal,bx,0.72,-0.26,g); box(0.1,0.06,0.42,M.metal,bx,0.68,-0.02,g); });
+      box(2.3,0.07,0.54,M.walnut,0,0.5,0.04,g);
+      box(2.3,0.14,0.06,M.walnut,0,0.78,-0.26,g); box(2.3,0.14,0.06,M.walnut,0,0.96,-0.26,g); }
+    // Stone Shrine Bench
+    { const g = new THREE.Group(); g.position.set(-11.2, 0.08, 20); scene.add(g);
+      box(1.9,0.14,0.6,M.stone,0,0.46,0,g); box(0.32,0.4,0.5,M.stone,-0.68,0.2,0,g); box(0.32,0.4,0.5,M.stone,0.68,0.2,0,g); }
+
+    // 2. TABLES, DESKS, SOFA & BAR (7 Types)
+    // Banquet Table + Benches
+    { const g = new THREE.Group(); g.position.set(2, 0.08, 20); scene.add(g);
+      box(2.8,0.14,1.2,M.walnut,0,0.84,0,g);
+      [[-1.15,-0.42],[1.15,-0.42],[-1.15,0.42],[1.15,0.42]].forEach(([lx,lz]) => box(0.16,0.8,0.16,M.darkOak,lx,0.4,lz,g));
+      box(2.3,0.1,0.44,M.pine,0,0.48,1.0,g); box(2.3,0.1,0.44,M.pine,0,0.48,-1.0,g);
+      box(0.34,0.04,0.34,M.white,-0.68,0.93,0.12,g); cyl(0.06,0.06,0.24,8,M.white,0.4,1.03,0,g); box(0.06,0.08,0.06,M.glow,0.4,1.19,0,g); }
+    // Kotatsu + Tangerine Bowl
+    { const g = new THREE.Group(); g.position.set(7.2, 0.08, 20); scene.add(g);
+      box(1.5,0.06,1.2,M.walnut,0,0.46,0,g); box(1.68,0.4,1.38,M.redVel,0,0.22,0,g);
+      box(0.54,0.08,0.54,M.teal,0,0.04,1.1,g); box(0.54,0.08,0.54,M.teal,0,0.04,-1.1,g);
+      cyl(0.16,0.1,0.08,8,M.white,0,0.53,0,g);
+      box(0.08,0.08,0.08,M.orange,-0.04,0.59,0,g); box(0.08,0.08,0.08,M.orange,0.05,0.59,0.03,g); }
+    // High School Desk & Chair
+    { const g = new THREE.Group(); g.position.set(11.5, 0.08, 20); scene.add(g);
+      box(0.96,0.05,0.66,M.pine,0,0.78,0,g); box(0.88,0.14,0.58,M.chrome,0,0.69,0,g);
+      [[-0.42,-0.28],[0.42,-0.28],[-0.42,0.28],[0.42,0.28]].forEach(([lx,lz]) => box(0.05,0.76,0.05,M.chrome,lx,0.38,lz,g));
+      box(0.16,0.38,0.28,M.blue,-0.54,0.56,0,g); // Bookbag
+      box(0.5,0.05,0.48,M.pine,0,0.47,0.65,g); box(0.48,0.32,0.05,M.pine,0,0.8,0.87,g); }
+    // Teacher Podium
+    { const g = new THREE.Group(); g.position.set(15.2, 0.08, 20); scene.add(g);
+      box(1.3,1.08,0.65,M.darkOak,0,0.54,0,g); box(1.42,0.08,0.78,M.walnut,0,1.1,0,g); }
+    // Dual-Monitor PC Desk + Tower
+    { const g = new THREE.Group(); g.position.set(19.6, 0.08, 20); scene.add(g);
+      box(1.9,0.08,0.88,M.metal,0,0.78,0,g);
+      [[-0.86,-0.36],[0.86,-0.36],[-0.86,0.36],[0.86,0.36]].forEach(([lx,lz]) => box(0.07,0.76,0.07,M.metal,lx,0.38,lz,g));
+      box(0.8,0.48,0.04,M.screen,-0.3,1.18,-0.24,g);
+      const m2 = box(0.64,0.44,0.04,M.screen,0.42,1.16,-0.16,g); m2.rotation.y = -0.3;
+      box(0.28,0.56,0.48,M.metal,0.74,1.08,-0.04,g);
+      box(0.52,0.03,0.18,M.white,-0.25,0.83,0.18,g); // Keyboard
+      box(0.07,0.03,0.11,M.white,0.18,0.83,0.18,g); } // Mouse
+    // Modern L-Sofa + Coffee Table
+    { const g = new THREE.Group(); g.position.set(25.2, 0.08, 20); scene.add(g);
+      box(2.6,0.28,0.9,M.slate,0,0.26,0,g); box(0.9,0.28,1.2,M.slate,0.85,0.26,0.95,g);
+      box(2.6,0.56,0.2,M.slate,0,0.52,-0.36,g); box(0.22,0.48,0.9,M.slate,-1.22,0.4,0,g);
+      box(1.1,0.08,0.65,M.walnut,-0.25,0.38,1.25,g); }
+    // Bar Counter + Stools
+    { const g = new THREE.Group(); g.position.set(30.2, 0.08, 20); scene.add(g);
+      box(2.8,1.08,0.75,M.darkOak,0,0.54,0,g); box(3.0,0.08,0.92,M.pine,0,1.1,0,g);
+      [-0.85, 0.85].forEach(sx => { cyl(0.22,0.22,0.08,8,M.redVel,sx,0.74,0.78,g); cyl(0.05,0.05,0.72,6,M.chrome,sx,0.36,0.78,g); }); }
+
+    // 3. BEDS & FUTONS (5 Types)
+    // Canopy Bed
+    { const g = new THREE.Group(); g.position.set(-32, 0.08, 5); scene.add(g);
+      [[-0.95,-1.2],[0.95,-1.2],[-0.95,1.2],[0.95,1.2]].forEach(([px,pz]) => { box(0.16,2.5,0.16,M.darkOak,px,1.25,pz,g); box(0.24,0.14,0.24,M.gold,px,2.54,pz,g); });
+      box(1.96,0.1,2.46,M.redVel,0,2.48,0,g); box(1.88,0.34,2.34,M.walnut,0,0.36,0,g);
+      box(1.74,0.2,2.18,M.white,0,0.56,0,g); box(1.78,0.1,1.46,M.redVel,0,0.65,0.34,g); }
+    // Royal Platform Double Bed
+    { const g = new THREE.Group(); g.position.set(-27, 0.08, 5); scene.add(g);
+      box(2.4,0.24,2.5,M.walnut,0,0.12,0,g); box(2.4,1.1,0.18,M.darkOak,0,0.65,-1.18,g);
+      box(2.0,0.26,2.2,M.white,0,0.36,0,g); box(2.04,0.12,1.5,M.blue,0,0.48,0.3,g);
+      box(0.68,0.16,0.38,M.white,-0.45,0.56,-0.72,g); box(0.68,0.16,0.38,M.white,0.45,0.56,-0.72,g); }
+    // Straw Inn Bed
+    { const g = new THREE.Group(); g.position.set(-22, 0.08, 5); scene.add(g);
+      box(1.42,0.22,2.2,M.pine,0,0.34,0,g); box(1.42,0.6,0.1,M.darkOak,0,0.62,-1.05,g);
+      box(1.26,0.16,2.0,M.straw,0,0.5,0,g); box(1.3,0.09,1.25,M.blue,0,0.58,0.32,g); }
+    // Modern Bunk Bed + Ladder
+    { const g = new THREE.Group(); g.position.set(-17, 0.08, 5); scene.add(g);
+      [[-0.86,-1.1],[0.86,-1.1],[-0.86,1.1],[0.86,1.1]].forEach(([px,pz]) => box(0.1,2.4,0.1,M.metal,px,1.2,pz,g));
+      [0.44, 1.62].forEach((by, i) => { box(1.76,0.1,2.24,M.metal,0,by,0,g); box(1.64,0.18,2.12,M.white,0,by+0.14,0,g); box(1.68,0.08,1.38,i===0?M.blue:M.teal,0,by+0.22,0.34,g); });
+      box(0.06,1.65,0.06,M.metal,0.92,0.85,0.4,g); box(0.06,1.65,0.06,M.metal,0.92,0.85,0.9,g); }
+    // Tatami + Futon
+    { const g = new THREE.Group(); g.position.set(-12, 0.08, 5); scene.add(g);
+      box(2.2,0.08,2.4,M.tatami,0,0.04,0,g); box(1.36,0.14,2.18,M.white,0,0.15,0,g);
+      box(1.42,0.1,1.48,M.teal,0,0.24,0.32,g); box(0.76,0.14,0.38,M.white,0,0.26,-0.78,g); }
+
+    // 4. STORAGE, STREET & ACTION PROPS (11 Types)
+    // Bookshelf
+    { const g = new THREE.Group(); g.position.set(1, 0.08, 5); scene.add(g);
+      box(2.0,2.38,0.62,M.darkOak,0,1.19,0,g);
+      const bCols = [0x991b1b,0x1d4ed8,0x065f46,0xb45309,0x5b21b6];
+      [0.58,1.18,1.78].forEach((sy, r) => {
+        for (let i=0;i<8;i++) {
+          const b = box(0.16,0.30+(i%3)*0.05,0.34,new THREE.MeshStandardMaterial({color:bCols[(i+r)%bCols.length]}),-0.7+i*0.2,sy+0.17,0.16,g);
+          if (i===6 && r===1) b.rotation.z = 0.2;
+        }
+      }); }
+    // Iron-Bound Chest
+    { const g = new THREE.Group(); g.position.set(4.8, 0.08, 5); scene.add(g);
+      box(1.24,0.56,0.74,M.walnut,0,0.28,0,g); box(1.26,0.24,0.76,M.darkOak,0,0.66,0,g);
+      [-0.45,0.45].forEach(sx => box(0.08,0.8,0.78,M.metal,sx,0.4,0,g));
+      box(0.22,0.22,0.08,M.gold,0,0.56,0.39,g); }
+    // Weapon Rack (Swords + Spear)
+    { const g = new THREE.Group(); g.position.set(8.6, 0.08, 5); scene.add(g);
+      box(1.8,0.12,0.5,M.darkOak,0,0.06,0,g);
+      box(0.1,1.5,0.1,M.darkOak,-0.8,0.8,0,g); box(0.1,1.5,0.1,M.darkOak,0.8,0.8,0,g);
+      box(1.7,0.1,0.1,M.walnut,0,1.15,0,g);
+      [-0.5, -0.1, 0.3].forEach(sx => { box(0.06,1.35,0.03,M.chrome,sx,1.02,0.08,g); box(0.24,0.06,0.08,M.gold,sx,0.46,0.08,g); });
+      cyl(0.03,0.03,2.2,6,M.darkOak,0.62,1.15,0.08,g); }
+    // Stone Toro Lantern
+    { const g = new THREE.Group(); g.position.set(12.2, 0.08, 5); scene.add(g);
+      box(0.7,0.22,0.7,M.stone,0,0.11,0,g); box(0.32,1.1,0.32,M.stone,0,0.77,0,g);
+      box(0.56,0.48,0.56,M.glow,0,1.52,0,g); box(0.92,0.18,0.92,M.stone,0,1.84,0,g); }
+    // Shrine Offering Box
+    { const g = new THREE.Group(); g.position.set(15.4, 0.08, 5); scene.add(g);
+      box(1.5,0.92,0.84,M.walnut,0,0.46,0,g);
+      [-0.45,-0.15,0.15,0.45].forEach(rx => box(0.08,0.06,0.72,M.darkOak,rx,0.94,0,g)); }
+    // Japanese Vending Machine
+    { const g = new THREE.Group(); g.position.set(18.8, 0.08, 5); scene.add(g);
+      box(1.1,2.15,0.76,M.shrine,0,1.08,0,g); box(0.94,0.98,0.08,M.vend,0,1.42,0.36,g);
+      box(0.86,0.28,0.12,M.metal,0,0.38,0.36,g); }
+    // Street Lamp
+    { const g = new THREE.Group(); g.position.set(21.6, 0.08, 5); scene.add(g);
+      cyl(0.1,0.14,3.4,8,M.metal,0,1.7,0,g); box(0.45,0.48,0.45,M.glow,0,3.55,0,g); box(0.62,0.12,0.62,M.metal,0,3.84,0,g); }
+    // Barrel & Crate Stack
+    { const g = new THREE.Group(); g.position.set(24.6, 0.08, 5); scene.add(g);
+      cyl(0.38,0.34,0.86,10,M.walnut,-0.45,0.43,0,g);
+      box(0.74,0.74,0.74,M.pine,0.42,0.37,0,g); box(0.62,0.62,0.62,M.wood,0.42,1.05,0,g); }
+    // Campfire / Bonfire
+    { const g = new THREE.Group(); g.position.set(27.8, 0.08, 5); scene.add(g);
+      [0,0.8,1.6,2.4,3.2,4,4.8,5.6].forEach(a => box(0.24,0.16,0.24,M.stone,Math.cos(a)*0.55,0.08,Math.sin(a)*0.55,g));
+      const l1 = box(0.9,0.14,0.14,M.darkOak,0,0.14,0,g); l1.rotation.y = 0.6;
+      const l2 = box(0.9,0.14,0.14,M.darkOak,0,0.18,0,g); l2.rotation.y = -0.7;
+      box(0.34,0.52,0.34,M.fire,0,0.4,0,g); }
+    // Notice / Quest Board
+    { const g = new THREE.Group(); g.position.set(30.8, 0.08, 5); scene.add(g);
+      box(0.12,2.1,0.12,M.darkOak,-0.75,1.05,0,g); box(0.12,2.1,0.12,M.darkOak,0.75,1.05,0,g);
+      box(1.5,1.05,0.12,M.pine,0,1.42,0,g);
+      box(0.32,0.38,0.04,M.white,-0.38,1.52,0.08,g); box(0.32,0.38,0.04,M.white,0.12,1.35,0.08,g); }
+    // Potted Plant
+    { const g = new THREE.Group(); g.position.set(33.2, 0.08, 5); scene.add(g);
+      cyl(0.26,0.18,0.46,8,M.walnut,0,0.23,0,g); box(0.54,0.68,0.54,M.leaf,0,0.78,0,g); }
+
+    // 5. TREES & NATURE (5 Types)
+    { box(0.7,3.4,0.7,M.walnut,-36,1.7,-15); box(3.2,2.2,3.2,M.leaf,-36,4.2,-15); box(1.8,1.4,1.8,M.leaf,-36,5.6,-15); } // Oak
+    { box(0.65,3.2,0.65,M.darkOak,-29,1.6,-15); box(3.6,2.0,3.6,M.sakura,-29,4.0,-15); box(2.2,1.3,2.2,M.sakura,-29,5.2,-15); } // Sakura
+    { box(0.6,2.6,0.6,M.darkOak,-22,1.3,-15); box(3.4,1.3,3.4,M.pineLf,-22,2.8,-15); box(2.4,1.3,2.4,M.pineLf,-22,4.0,-15); box(1.2,1.3,1.2,M.pineLf,-22,5.2,-15); } // Pine
+    { [[-16,-15,5.5],[-15.2,-15.6,4.8],[-16.6,-14.4,6.2],[-15.8,-14.8,5.1]].forEach(([bx,bz,bh]) => cyl(0.11,0.13,bh,8,M.bamboo,bx,bh/2,bz)); } // Bamboo
+    { box(1.8,0.85,1.2,M.leaf,-12,0.42,-15); box(0.8,0.55,0.8,M.stone,-10.6,0.28,-14.8); } // Bush & Rock
+
+    // 6. BUILDINGS, TEMPLE, CASTLE & PAGODA (6 Types)
+    // Japanese Shrine + Torii
+    { const g = new THREE.Group(); g.position.set(-2, 0, -19); scene.add(g);
+      cyl(0.24,0.28,4.6,10,M.shrine,-2.4,2.3,6.5,g); cyl(0.24,0.28,4.6,10,M.shrine,2.4,2.3,6.5,g);
+      box(6.4,0.42,0.52,M.shrine,0,4.45,6.5,g); box(6.8,0.22,0.66,M.roofBlk,0,4.74,6.5,g); box(5.4,0.28,0.38,M.shrine,0,3.4,6.5,g);
+      box(8,0.6,7,M.stone,0,0.3,0,g); box(6.8,3.6,5.6,M.white,0,2.4,0,g);
+      box(8.8,0.6,7.4,M.roofBlk,0,4.5,0,g); box(6.4,0.6,5.2,M.roofBlk,0,5.1,0,g); box(3.2,0.6,2.8,M.roofBlk,0,5.7,0,g); }
+    // Medieval Castle Keep
+    { const g = new THREE.Group(); g.position.set(11, 0, -19); scene.add(g);
+      box(9,6.5,8,M.stone,0,3.25,0,g);
+      [[-4.5,-4],[4.5,-4],[-4.5,4],[4.5,4]].forEach(([tx,tz]) => { box(2.4,8.6,2.4,M.stone,tx,4.3,tz,g); box(2.8,0.6,2.8,M.stone,tx,8.8,tz,g); });
+      box(2.4,3.4,0.3,M.darkOak,0,1.7,4.05,g);
+      box(0.14,2.6,0.14,M.metal,4.5,10.2,-4,g); box(1.5,0.9,0.08,M.redVel,5.25,11.0,-4,g); }
+    // Medieval Tavern
+    { const g = new THREE.Group(); g.position.set(23, 0, -19); scene.add(g);
+      box(7.5,0.4,6.5,M.stone,0,0.2,0,g); box(7.0,3.4,6.0,M.wood,0,2.1,0,g);
+      box(8.0,0.8,7.0,M.shrine,0,4.1,0,g); box(5.4,0.8,4.6,M.shrine,0,4.9,0,g);
+      box(1.1,2.6,1.1,M.stone,2.2,4.8,-1.5,g); // Chimney
+      box(1.4,2.2,0.2,M.darkOak,0,1.5,3.02,g); }
+    // Modern Villa House
+    { const g = new THREE.Group(); g.position.set(35, 0, -19); scene.add(g);
+      box(9,0.35,7,M.white,0,0.17,0,g); box(9,4.2,0.4,M.white,0,2.4,-3.3,g);
+      box(0.4,4.2,7,M.white,-4.3,2.4,0,g); box(9.2,0.35,7.2,M.white,0,4.6,0,g);
+      box(8.4,3.8,0.14,M.glass,0,2.25,3.4,g); }
+    // School Classroom Corner
+    { const g = new THREE.Group(); g.position.set(38, 0, -4); scene.add(g);
+      box(7.5,0.25,6.5,M.pine,0,0.12,0,g); box(7.5,3.6,0.3,M.white,0,1.9,-3.1,g);
+      box(5.0,1.8,0.12,M.chalk,0,2.1,-2.9,g); }
+    // Wooden Gazebo / Pagoda
+    { const g = new THREE.Group(); g.position.set(-4, 0, -34); scene.add(g);
+      box(5.4,0.4,5.4,M.stone,0,0.2,0,g);
+      [[-2.2,-2.2],[2.2,-2.2],[-2.2,2.2],[2.2,2.2]].forEach(([px,pz]) => box(0.32,3.4,0.32,M.shrine,px,2.1,pz,g));
+      box(6.4,0.5,6.4,M.roofBlk,0,4.0,0,g); box(4.2,0.5,4.2,M.roofBlk,0,4.6,0,g); box(1.8,0.5,1.8,M.roofBlk,0,5.2,0,g); }
+
+    // Camera Teleport & Time
+    const ZONES = {
+      overview:  { p: [32, 24, 38], t: [0, 1.5, 0] },
+      seating:   { p: [-22, 6.8, 32], t: [-22, 0.9, 20] },
+      tables:    { p: [16, 7.2, 33], t: [16, 0.9, 20] },
+      beds:      { p: [-22, 6.8, 17], t: [-22, 1.0, 5] },
+      storage:   { p: [16, 7.2, 18], t: [16, 1.0, 5] },
+      trees:     { p: [-24, 10, 2], t: [-24, 2.5, -15] },
+      buildings: { p: [14, 16, 10], t: [14, 3.0, -19] }
+    };
+    document.getElementById('zoneSel').onchange = e => {
+      const z = ZONES[e.target.value];
+      if (z) { camera.position.set(...z.p); controls.target.set(...z.t); controls.update(); }
+    };
     const PRESETS = {
-      golden: { top: 0x1b4682, mid: 0x76a8d6, hor: 0xf7bf82, fog: 0xd8c3a5, fogD: 0.022, sun: 0xffcb85, sunI: 2.95, sunP: [11, 9, -9], hemiI: 0.72, exp: 1.18, lnt: 4.2 },
-      noon:   { top: 0x1e66b8, mid: 0x7cb8f0, hor: 0xdbeeff, fog: 0xcbe4f7, fogD: 0.016, sun: 0xffffff, sunI: 2.55, sunP: [6, 14, -4], hemiI: 0.92, exp: 1.06, lnt: 0.5 },
-      night:  { top: 0x050a18, mid: 0x0f1c36, hor: 0x1d2e4f, fog: 0x101c33, fogD: 0.035, sun: 0x9ec5ff, sunI: 0.95, sunP: [-8, 10, -8], hemiI: 0.45, exp: 1.02, lnt: 7.0 }
+      golden: { t: 0x1b4682, m: 0x76a8d6, h: 0xf7bf82, f: 0xd8c3a5, fd: 0.0075, s: 0xffcb85, si: 2.9 },
+      noon:   { t: 0x1e66b8, m: 0x7cb8f0, h: 0xdbeeff, f: 0xcbe4f7, fd: 0.0055, s: 0xffffff, si: 2.4 },
+      night:  { t: 0x050a18, m: 0x0f1c36, h: 0x1d2e4f, f: 0x101c33, fd: 0.015, s: 0x9ec5ff, si: 0.9 }
     };
-    let shadersOn = true, curTime = 'golden';
-    function applyLook() {
-      const p = PRESETS[curTime];
-      skyMat.uniforms.topColor.value.setHex(p.top); skyMat.uniforms.midColor.value.setHex(p.mid);
-      skyMat.uniforms.horizonColor.value.setHex(p.hor); skyMat.uniforms.sunColor.value.setHex(p.sun);
-      sun.color.setHex(p.sun); sun.intensity = shadersOn ? p.sunI : 1.3; sun.position.set(...p.sunP);
-      skyMat.uniforms.sunDir.value.set(...p.sunP).normalize();
-      waterMat.uniforms.sunDir.value.set(...p.sunP).normalize(); waterMat.uniforms.sunColor.value.setHex(p.sun);
-      hemi.intensity = shadersOn ? p.hemiI : 1.0;
-      scene.fog.color.setHex(p.fog); scene.fog.density = shadersOn ? p.fogD : 0;
-      renderer.shadowMap.enabled = shadersOn;
-      renderer.toneMapping = shadersOn ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
-      renderer.toneMappingExposure = p.exp;
-      lanternLight.intensity = shadersOn ? p.lnt : 0; causticBed.visible = shadersOn;
-    }
-    applyLook();
-
-    let playing = true, mode = 'walk', upperMode = 'none', exprMode = 'auto', fps = 60, followCam = true, capeOn = true;
-    let simTime = 0, lastNow = performance.now(), acc = 0, pathDist = 0;
-    let curPose = POSES.walk(0);
-
-    const toggleHud = hide => {
-      document.getElementById('topBar').classList.toggle('hidden', hide);
-      document.getElementById('hud').classList.toggle('hidden', hide);
-      document.getElementById('showHudBtn').classList.toggle('hidden', !hide);
+    document.getElementById('timeSel').onchange = e => {
+      const p = PRESETS[e.target.value];
+      skyMat.uniforms.topColor.value.setHex(p.t);
+      skyMat.uniforms.midColor.value.setHex(p.m);
+      skyMat.uniforms.horizonColor.value.setHex(p.h);
+      scene.fog.color.setHex(p.f); scene.fog.density = p.fd;
+      sun.color.setHex(p.s); sun.intensity = p.si;
     };
-    document.getElementById('hideHudBtn').onclick = () => toggleHud(true);
-    document.getElementById('showHudBtn').onclick = () => toggleHud(false);
-    document.getElementById('playBtn').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; e.target.classList.toggle('ok', playing); };
-    document.getElementById('capeBtn').onclick = e => { capeOn = !capeOn; e.target.textContent = capeOn ? 'Cape: ON' : 'Cape: OFF'; e.target.classList.toggle('ok', capeOn); };
-    document.getElementById('poseSel').onchange = e => { mode = e.target.value; document.getElementById('stateBadge').textContent = `POSE: ${mode.toUpperCase()}`; };
-    document.getElementById('upperSel').onchange = e => { upperMode = e.target.value; document.getElementById('upperBadge').textContent = `UPPER: ${upperMode.toUpperCase()}`; };
-    document.getElementById('exprSel').onchange = e => exprMode = e.target.value;
-    document.getElementById('waveSlider').oninput = e => { const v = +e.target.value; waterMat.uniforms.waves.value = causticBedMat.uniforms.waves.value = v; document.getElementById('waveOut').textContent = v.toFixed(1); };
-    document.getElementById('turbSlider').oninput = e => { const v = +e.target.value; waterMat.uniforms.turb.value = causticBedMat.uniforms.turb.value = v; document.getElementById('turbOut').textContent = v.toFixed(1); };
-    document.getElementById('shaderBtn').onclick = e => { shadersOn = !shadersOn; e.target.classList.toggle('active', shadersOn); applyLook(); };
-    document.getElementById('timeSel').onchange = e => { curTime = e.target.value; applyLook(); };
-    document.getElementById('fpsSel').onchange = e => fps = +e.target.value;
-    document.getElementById('camBtn').onclick = e => { followCam = !followCam; e.target.textContent = followCam ? 'Cam: Follow [C]' : 'Cam: Orbit [C]'; e.target.classList.toggle('active', followCam); };
-    addEventListener('keydown', e => {
-      const k = e.key.toLowerCase();
-      if (k === 'h') toggleHud(!document.getElementById('hud').classList.contains('hidden'));
-      if (k === 'c') document.getElementById('camBtn').click();
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
     });
-    addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-
-    function loop(now) {
-      requestAnimationFrame(loop);
-      const rawDt = Math.min((now - lastNow) / 1000, 0.05); lastNow = now;
-      if (playing) {
-        acc += rawDt;
-        if (acc >= 1 / fps) {
-          const stepDt = acc; simTime += stepDt; acc = 0;
-          let target = POSES[mode](simTime);
-          if (upperMode !== 'none') target = mergeUpperBody(target, POSES[upperMode](simTime));
-
-          // Frame-rate independent exponential smoothing + shortest-angle interpolation
-          const kBlend = 1 - Math.exp(-16 * stepDt);
-          for (const k in target) {
-            if (typeof target[k] === 'number') {
-              if (k === 'pelvisPitch' && (mode === 'flip' || mode === 'roll')) {
-                curPose[k] = target[k]; // Continuous 360° rotation with zero snap-back
-              } else if (ANGLE_KEYS.has(k)) {
-                curPose[k] = lerpAngle(curPose[k] || 0, target[k], kBlend);
-              } else {
-                curPose[k] = lerp(curPose[k] || 0, target[k], kBlend);
-              }
-            } else {
-              curPose[k] = target[k];
-            }
-          }
-
-          if (mode === 'door_open') doorPivot.rotation.y = lerp(doorPivot.rotation.y, 1.35, 1 - Math.exp(-6 * stepDt));
-          else if (mode === 'door_close') doorPivot.rotation.y = lerp(doorPivot.rotation.y, 0.0, 1 - Math.exp(-6 * stepDt));
-
-          const anc = ANCHORS[curPose.anchor];
-          const posBlend = 1 - Math.exp(-10 * stepDt);
-          if (anc) {
-            rig.root.position.lerp(new THREE.Vector3(anc.x, 0, anc.z), posBlend);
-            rig.root.rotation.y = lerpAngle(rig.root.rotation.y, anc.ry, posBlend);
-          } else if (curPose.speed > 0.01) {
-            pathDist += curPose.speed * stepDt;
-            const a = pathDist * 0.42;
-            rig.root.position.set(Math.sin(a) * 1.15, 0, Math.cos(a) * 2.8);
-            rig.root.rotation.y = Math.atan2(Math.cos(a) * 1.15, -Math.sin(a) * 2.8);
-          } else {
-            rig.root.position.lerp(new THREE.Vector3(0, 0, 0), posBlend);
-            rig.root.rotation.y = lerpAngle(rig.root.rotation.y, 0, posBlend);
-          }
-
-          rig.apply(curPose, simTime, exprMode, capeOn);
-          waterMat.uniforms.time.value = simTime;
-          causticBedMat.uniforms.time.value = simTime;
-        }
-
-        if (tableShake > 0.002) {
-          tableGroup.position.set(
-            tableBasePos.x + (Math.random() - 0.5) * tableShake,
-            tableBasePos.y + Math.abs(Math.sin(now * 0.08)) * tableShake * 0.25,
-            tableBasePos.z + (Math.random() - 0.5) * tableShake
-          );
-          tableGroup.rotation.z = (Math.random() - 0.5) * tableShake * 0.35;
-          tableMug.position.y = 0.98 + tableShake * 0.45;
-          tableShake *= 0.88;
-        } else {
-          tableGroup.position.copy(tableBasePos);
-          tableGroup.rotation.z = 0;
-          tableMug.position.y = 0.98;        }
-      }
-
-      if (followCam) {
-        const rp = rig.root.position;
-        camera.position.lerp(new THREE.Vector3(rp.x + 3.4, 2.25, rp.z + 4.1), 0.06);
-        controls.target.lerp(new THREE.Vector3(rp.x, 1.0, rp.z), 0.1);
-        camera.lookAt(controls.target);
-      } else {
-        controls.update();
-      }
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
       renderer.render(scene, camera);
     }
-    rig.apply(curPose, 0, 'auto', true);
-    requestAnimationFrame(loop);
+    animate();
   </script>
 </body>
-</html> 
+</html>
